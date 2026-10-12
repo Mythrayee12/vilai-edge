@@ -79,8 +79,9 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onRequestQuote }
               <RoverImagePlaceholder
                 variant="config"
                 aspectRatio="editorial"
+                actualSrc="/feather-vision-rover-front.jpg"
                 label="Feather Vision Basic Configuration"
-                sublabel="Standard chassis & optical mast configuration"
+                sublabel="Autonomous rover with forward camera and core sensing"
               />
 
               {/* Basic Feature Inclusions (Show Less / Baseline Scope) */}
@@ -165,8 +166,9 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onRequestQuote }
               <RoverImagePlaceholder
                 variant="config"
                 aspectRatio="editorial"
+                actualSrc="/feather-vision-rover-isolated.jpg"
                 label="Feather Vision Advanced Configuration"
-                sublabel="High-density multi-tier battery specification"
+                sublabel="High-density multi-tier camera mast specification"
               />
 
               {/* Advanced Feature Inclusions (Show More / Full Capability Scope) */}

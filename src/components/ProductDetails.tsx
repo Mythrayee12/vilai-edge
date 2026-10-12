@@ -61,8 +61,9 @@ export const ProductDetails: React.FC = () => {
             <RoverImagePlaceholder
               variant="overview"
               aspectRatio="video"
-              label="Feather Vision product overview blueprint"
-              sublabel="Autonomous cage-aisle traversal unit with dual-tier optical camera & environmental sensor suite"
+              actualSrc="/feather-vision-rover-presentation.jpg"
+              label="Feather Vision autonomous rover prototype and field presentation"
+              sublabel="Hardware rover with mast camera and edge display terminal"
             />
           </div>
         </div>
@@ -89,6 +90,7 @@ export const ProductDetails: React.FC = () => {
                 <RoverImagePlaceholder
                   variant="sensor"
                   aspectRatio="editorial"
+                  actualSrc="/feather-vision-rover-front.jpg"
                   label="Camera & Sensor Suite Technical Layout"
                   sublabel="Optical lens array, digital temperature & relative humidity sensor mast"
                 />
