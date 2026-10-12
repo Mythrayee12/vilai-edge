@@ -1,361 +1,283 @@
-import React, { useState } from 'react';
-import { Check, AlertCircle, ArrowRight, Tag, Sparkles } from 'lucide-react';
-import { SPEC_COMPARISON, SpecItem } from '../data/siteData';
+import React from 'react';
+import { ArrowUpRight, Check, AlertCircle } from 'lucide-react';
+import { SPEC_COMPARISON } from '../data/siteData';
+import { RoverImagePlaceholder } from './RoverImagePlaceholder';
 
 interface PricingSectionProps {
   onRequestQuote: (tier: string) => void;
 }
 
 export const PricingSection: React.FC<PricingSectionProps> = ({ onRequestQuote }) => {
-  const [filterConfirmedOnly, setFilterConfirmedOnly] = useState(false);
-  const [specs, setSpecs] = useState<SpecItem[]>(SPEC_COMPARISON);
-  const [editingRowIndex, setEditingRowIndex] = useState<number | null>(null);
-
-  const displayedSpecs = filterConfirmedOnly
-    ? specs.filter((s) => s.status === 'Confirmed')
-    : specs;
-
-  const handleUpdateSpec = (index: number, field: 'basic' | 'advanced', value: string) => {
-    const updated = [...specs];
-    updated[index] = { ...updated[index], [field]: value };
-    setSpecs(updated);
-  };
+  const specs = SPEC_COMPARISON;
 
   return (
-    <section id="pricing" className="py-24 bg-white relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="configurations" className="py-24 lg:py-32 bg-white relative">
+      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
         
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-mint border border-brand-leaf/20 text-xs font-semibold text-brand-forest shadow-xs">
-            <Tag className="w-3.5 h-3.5 text-brand-leaf" />
-            <span>Hardware Deployment Pricing</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-brand-forest">
-            Feather Vision Rover Pricing
+        <div className="flex items-center gap-3 mb-6">
+          <span className="text-[11px] font-sans uppercase tracking-widest text-agrid-leaf font-semibold">
+            05 / Configurations & Pricing
+          </span>
+          <span className="h-px w-12 bg-agrid-border"></span>
+          <span className="text-[11px] font-sans text-agrid-secondary">
+            Verified Deployments
+          </span>
+        </div>
+
+        {/* Editorial Headline */}
+        <div className="max-w-3xl mb-16 space-y-4">
+          <h2 className="font-serif text-4xl sm:text-5xl font-normal text-agrid-forest leading-[1.14]">
+            Hardware deployment configurations.
           </h2>
-          <p className="text-charcoal-600 text-base sm:text-lg">
-            Initial hardware deployment pricing as outlined in the Vilai Edge commercial schedule.
+          <p className="font-sans text-base sm:text-lg text-agrid-secondary leading-relaxed">
+            Initial hardware deployment pricing as confirmed in the Vilai Edge commercial schedule. Unconfirmed differential specifications are documented transparently.
           </p>
         </div>
 
-        {/* Two Product Cards */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-5xl mx-auto mb-20">
+        {/* Two Configuration Cards with Placeholder Frames */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-20">
           
-          {/* Feather Vision Basic Card */}
-          <div className="bg-white rounded-3xl p-8 sm:p-10 shadow-card border-2 border-brand-mint hover:border-brand-leaf/50 transition-all flex flex-col justify-between relative">
-            <div>
-              <div className="flex items-center justify-between mb-4">
-                <span className="text-xs font-bold uppercase tracking-wider text-brand-forest bg-brand-pale px-3 py-1 rounded-full border border-brand-mint">
-                  Core Deployment
+          {/* Feather Vision Basic */}
+          <div className="bg-white rounded-2xl border border-agrid-border p-8 shadow-subtle flex flex-col justify-between space-y-8">
+            <div className="space-y-6">
+              
+              <div className="flex items-center justify-between pb-4 border-b border-agrid-border/60">
+                <span className="text-xs font-mono uppercase tracking-wider text-agrid-leaf font-semibold">
+                  CONFIGURATION 01
                 </span>
-                <span className="text-xs font-semibold text-charcoal-500 font-mono">
-                  Tier 1
-                </span>
+                <span className="text-[11px] font-sans text-agrid-secondary">Core Deployment Tier</span>
               </div>
 
-              <h3 className="text-2xl sm:text-3xl font-extrabold text-brand-forest">
-                Feather Vision Basic
-              </h3>
-              <p className="text-sm text-charcoal-600 mt-2">
-                Standard autonomous cage-aisle patrol rover equipped with core vision and microclimate telemetry.
-              </p>
+              <div>
+                <h3 className="font-serif text-3xl font-normal text-agrid-forest mb-2">
+                  Feather Vision Basic
+                </h3>
+                <p className="font-sans text-xs text-agrid-secondary leading-relaxed">
+                  Autonomous cage-aisle patrol rover equipped with core optical observation, temperature and humidity sensors, and offline edge alert pipeline.
+                </p>
+              </div>
 
-              {/* Price */}
-              <div className="my-6 pb-6 border-b border-brand-pale">
-                <div className="flex items-baseline gap-1">
-                  <span className="text-4xl sm:text-5xl font-black text-brand-forest font-mono">
+              {/* Price Tag */}
+              <div className="py-4 border-y border-agrid-border/60">
+                <div className="flex items-baseline gap-2">
+                  <span className="font-mono text-4xl font-semibold text-agrid-forest">
                     ₹50,000
                   </span>
-                  <span className="text-xs text-charcoal-500 font-medium ml-1">
+                  <span className="text-xs font-sans text-agrid-secondary">
                     one-time hardware deployment
                   </span>
                 </div>
-                <div className="text-[11px] text-charcoal-500 mt-1">
-                  * Excludes applicable taxes & optional telemetry subscription.
+                <div className="text-[11px] text-agrid-secondary font-sans mt-1">
+                  * Excludes applicable local taxes and optional telemetry subscription.
                 </div>
               </div>
 
-              {/* Confirmed Features */}
-              <div className="space-y-3 mb-8">
-                <div className="text-xs font-bold text-brand-forest uppercase tracking-wider">
-                  Confirmed Base Deliverables:
-                </div>
+              {/* Configuration Image Placeholder */}
+              <RoverImagePlaceholder
+                variant="config"
+                aspectRatio="editorial"
+                label="Feather Vision Basic Configuration"
+                sublabel="Standard chassis & optical mast configuration"
+              />
 
-                <div className="flex items-start gap-3 text-sm text-charcoal-700">
-                  <div className="w-5 h-5 rounded-full bg-brand-mint flex items-center justify-center text-brand-forest shrink-0 mt-0.5">
-                    <Check className="w-3.5 h-3.5" />
-                  </div>
-                  <span>Autonomous aisle patrol rover with obstacle awareness</span>
+              {/* Confirmed Specifications */}
+              <div className="space-y-2.5 text-xs font-sans text-agrid-text">
+                <div className="flex items-start gap-2.5">
+                  <Check className="w-4 h-4 text-agrid-leaf shrink-0 mt-0.5" />
+                  <span>Autonomous aisle patrol with obstacle avoidance</span>
                 </div>
-
-                <div className="flex items-start gap-3 text-sm text-charcoal-700">
-                  <div className="w-5 h-5 rounded-full bg-brand-mint flex items-center justify-center text-brand-forest shrink-0 mt-0.5">
-                    <Check className="w-3.5 h-3.5" />
-                  </div>
-                  <span>Onboard digital camera module for continuous bird capture</span>
+                <div className="flex items-start gap-2.5">
+                  <Check className="w-4 h-4 text-agrid-leaf shrink-0 mt-0.5" />
+                  <span>Onboard camera for continuous bird screening</span>
                 </div>
-
-                <div className="flex items-start gap-3 text-sm text-charcoal-700">
-                  <div className="w-5 h-5 rounded-full bg-brand-mint flex items-center justify-center text-brand-forest shrink-0 mt-0.5">
-                    <Check className="w-3.5 h-3.5" />
-                  </div>
-                  <span>Integrated Temperature & Relative Humidity digital sensors</span>
+                <div className="flex items-start gap-2.5">
+                  <Check className="w-4 h-4 text-agrid-leaf shrink-0 mt-0.5" />
+                  <span>Digital temperature and relative humidity sensors</span>
                 </div>
-
-                <div className="flex items-start gap-3 text-sm text-charcoal-700">
-                  <div className="w-5 h-5 rounded-full bg-brand-mint flex items-center justify-center text-brand-forest shrink-0 mt-0.5">
-                    <Check className="w-3.5 h-3.5" />
-                  </div>
-                  <span>"Chicken Gate" frame filtration & offline edge AI pipeline</span>
+                <div className="flex items-start gap-2.5">
+                  <Check className="w-4 h-4 text-agrid-leaf shrink-0 mt-0.5" />
+                  <span>"Chicken Gate" frame filtration & offline edge pipeline</span>
                 </div>
-
-                <div className="flex items-start gap-3 text-sm text-charcoal-700">
-                  <div className="w-5 h-5 rounded-full bg-brand-mint flex items-center justify-center text-brand-forest shrink-0 mt-0.5">
-                    <Check className="w-3.5 h-3.5" />
-                  </div>
-                  <span>Location-aware dashboard alerts with photo evidence</span>
+                <div className="flex items-start gap-2.5">
+                  <Check className="w-4 h-4 text-agrid-leaf shrink-0 mt-0.5" />
+                  <span>Location-aware alerts with image evidence and timestamp</span>
                 </div>
               </div>
+
             </div>
 
-            <div className="space-y-3 pt-4 border-t border-brand-pale">
+            <div className="pt-4 border-t border-agrid-border/60">
               <button
                 onClick={() => onRequestQuote('Feather Vision Basic (₹50,000)')}
-                className="w-full py-3.5 px-4 rounded-xl font-bold text-sm text-brand-forest bg-brand-mint hover:bg-brand-leaf/20 border border-brand-leaf/30 transition-all flex items-center justify-center gap-2"
+                className="w-full py-3.5 px-5 rounded-full text-xs font-sans font-medium text-agrid-forest bg-agrid-warm hover:bg-agrid-sage/50 border border-agrid-border transition-all flex items-center justify-center gap-2"
               >
-                <span>Request a Quote for Basic</span>
-                <ArrowRight className="w-4 h-4" />
+                <span>Request Basic Configuration Details</span>
+                <ArrowUpRight className="w-3.5 h-3.5 text-agrid-leaf" />
               </button>
-              <div className="text-[11px] text-center text-charcoal-500">
-                Suitable for single-shed or preliminary farm deployments
-              </div>
             </div>
           </div>
 
-          {/* Feather Vision Advanced Card */}
-          <div className="bg-gradient-to-b from-brand-pale via-white to-white rounded-3xl p-8 sm:p-10 shadow-elevated border-2 border-brand-leaf hover:border-brand-forest transition-all flex flex-col justify-between relative">
-            {/* Top Recommended Tag */}
-            <div className="absolute -top-3.5 right-8 bg-brand-forest text-brand-lime text-xs font-bold uppercase tracking-wider py-1 px-3.5 rounded-full shadow-sm flex items-center gap-1.5">
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>Full Farm Capability</span>
-            </div>
-
-            <div>
-              <div className="flex items-center justify-between mb-4">
-                <span className="text-xs font-bold uppercase tracking-wider text-brand-leaf bg-brand-mint px-3 py-1 rounded-full border border-brand-leaf/30">
-                  Advanced Deployment
+          {/* Feather Vision Advanced */}
+          <div className="bg-white rounded-2xl border border-agrid-forest/60 p-8 shadow-subtle flex flex-col justify-between space-y-8 relative">
+            <div className="space-y-6">
+              
+              <div className="flex items-center justify-between pb-4 border-b border-agrid-border/60">
+                <span className="text-xs font-mono uppercase tracking-wider text-agrid-leaf font-semibold">
+                  CONFIGURATION 02
                 </span>
-                <span className="text-xs font-semibold text-brand-leaf font-mono">
-                  Tier 2
-                </span>
+                <span className="text-[11px] font-sans font-medium text-agrid-forest">Expanded Shed Tier</span>
               </div>
 
-              <h3 className="text-2xl sm:text-3xl font-extrabold text-brand-forest">
-                Feather Vision Advanced
-              </h3>
-              <p className="text-sm text-charcoal-600 mt-2">
-                Enhanced rover configuration designed for high-density multi-aisle battery sheds.
-              </p>
+              <div>
+                <h3 className="font-serif text-3xl font-normal text-agrid-forest mb-2">
+                  Feather Vision Advanced
+                </h3>
+                <p className="font-sans text-xs text-agrid-secondary leading-relaxed">
+                  Enhanced rover configuration designed for high-density multi-aisle commercial layer facilities.
+                </p>
+              </div>
 
-              {/* Price */}
-              <div className="my-6 pb-6 border-b border-brand-mint">
-                <div className="flex items-baseline gap-1">
-                  <span className="text-4xl sm:text-5xl font-black text-brand-forest font-mono">
+              {/* Price Tag */}
+              <div className="py-4 border-y border-agrid-border/60">
+                <div className="flex items-baseline gap-2">
+                  <span className="font-mono text-4xl font-semibold text-agrid-forest">
                     ₹80,000
                   </span>
-                  <span className="text-xs text-charcoal-500 font-medium ml-1">
+                  <span className="text-xs font-sans text-agrid-secondary">
                     one-time hardware deployment
                   </span>
                 </div>
-                <div className="text-[11px] text-charcoal-500 mt-1">
-                  * Excludes applicable taxes & optional telemetry subscription.
+                <div className="text-[11px] text-agrid-secondary font-sans mt-1">
+                  * Excludes applicable local taxes and optional telemetry subscription.
                 </div>
               </div>
 
-              {/* Feature List */}
-              <div className="space-y-3 mb-8">
-                <div className="text-xs font-bold text-brand-forest uppercase tracking-wider flex items-center justify-between">
-                  <span>Scope & Tier Specifications:</span>
-                  <span className="text-[10px] text-amber-700 bg-amber-50 px-2 py-0.5 rounded border border-amber-200">
-                    Differential specs under confirmation
-                  </span>
-                </div>
+              {/* Configuration Image Placeholder */}
+              <RoverImagePlaceholder
+                variant="config"
+                aspectRatio="editorial"
+                label="Feather Vision Advanced Configuration"
+                sublabel="High-density multi-tier battery specification"
+              />
 
-                <div className="flex items-start gap-3 text-sm text-charcoal-800">
-                  <div className="w-5 h-5 rounded-full bg-brand-forest flex items-center justify-center text-white shrink-0 mt-0.5">
-                    <Check className="w-3.5 h-3.5" />
-                  </div>
+              {/* Neutral Feature Presentation (Avoiding invented features) */}
+              <div className="space-y-2.5 text-xs font-sans text-agrid-text">
+                <div className="flex items-start gap-2.5">
+                  <Check className="w-4 h-4 text-agrid-leaf shrink-0 mt-0.5" />
                   <span>All core autonomous features of Feather Vision Basic</span>
                 </div>
-
-                <div className="flex items-start gap-3 text-sm text-charcoal-800">
-                  <div className="w-5 h-5 rounded-full bg-brand-forest flex items-center justify-center text-white shrink-0 mt-0.5">
-                    <Check className="w-3.5 h-3.5" />
-                  </div>
-                  <span>Expanded aisle patrol capacity for high-density configurations</span>
+                <div className="flex items-start gap-2.5">
+                  <Check className="w-4 h-4 text-agrid-leaf shrink-0 mt-0.5" />
+                  <span>Configured for intensive multi-tier commercial layer batteries</span>
                 </div>
-
-                <div className="flex items-start gap-3 text-sm text-charcoal-800">
-                  <div className="w-5 h-5 rounded-full bg-brand-forest flex items-center justify-center text-white shrink-0 mt-0.5">
-                    <Check className="w-3.5 h-3.5" />
-                  </div>
-                  <span>Multi-tier optical camera & environmental sensing package</span>
+                <div className="flex items-start gap-2.5">
+                  <Check className="w-4 h-4 text-agrid-leaf shrink-0 mt-0.5" />
+                  <span>Optical screening and environmental sensor package</span>
                 </div>
-
-                <div className="flex items-start gap-3 text-sm text-charcoal-800">
-                  <div className="w-5 h-5 rounded-full bg-brand-forest flex items-center justify-center text-white shrink-0 mt-0.5">
-                    <Check className="w-3.5 h-3.5" />
-                  </div>
-                  <span>Offline edge AI processing with location-aware telemetry</span>
-                </div>
-
-                <div className="flex items-start gap-3 text-sm text-charcoal-800 bg-brand-mint/60 p-2 rounded-lg border border-brand-leaf/20">
-                  <div className="w-5 h-5 rounded-full bg-brand-leaf flex items-center justify-center text-white shrink-0 mt-0.5">
-                    <AlertCircle className="w-3.5 h-3.5" />
-                  </div>
-                  <span className="text-xs text-brand-dark">
-                    <strong>Commercial Notice:</strong> Granular hardware deltas (e.g. battery Ah, vision lens) are marked as <em>Requiring Confirmation</em> in the comparison table below.
-                  </span>
+                <div className="p-3 rounded-lg bg-agrid-warm/80 border border-agrid-border/80 text-[11px] text-agrid-secondary leading-normal">
+                  <strong>Notice on Technical Differences:</strong> The pitch deck does not establish the granular component differences (such as battery Ah or optical lens variations) between Basic and Advanced. Inquire with engineering for certified specs.
                 </div>
               </div>
+
             </div>
 
-            <div className="space-y-3 pt-4 border-t border-brand-mint">
+            <div className="pt-4 border-t border-agrid-border/60">
               <button
                 onClick={() => onRequestQuote('Feather Vision Advanced (₹80,000)')}
-                className="w-full py-3.5 px-4 rounded-xl font-bold text-sm text-white bg-brand-forest hover:bg-brand-dark shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2"
+                className="w-full py-3.5 px-5 rounded-full text-xs font-sans font-medium text-white bg-agrid-forest hover:bg-agrid-deep transition-all flex items-center justify-center gap-2 shadow-subtle"
               >
-                <span>Request a Quote for Advanced</span>
-                <ArrowRight className="w-4 h-4" />
+                <span>Request Advanced Configuration Details</span>
+                <ArrowUpRight className="w-3.5 h-3.5 text-agrid-sage" />
               </button>
-              <div className="text-[11px] text-center text-brand-forest font-semibold">
-                Designed for large-scale multi-tier commercial layer sheds
-              </div>
             </div>
           </div>
 
         </div>
 
-        {/* Detailed Comparison Table with Editable Spec View */}
-        <div className="bg-white rounded-3xl p-6 sm:p-8 shadow-card border border-brand-mint">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-6 border-b border-brand-pale">
-            <div>
-              <h3 className="text-xl font-bold text-brand-forest">
-                Feather Vision Specifications Comparison Table
+        {/* Subscription Pricing Notice Frame (Mandatory: Stated range ₹2,499–₹8,299 with unconfirmed billing period) */}
+        <div className="p-8 rounded-2xl border border-agrid-border bg-agrid-warm/40 mb-16">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-8 space-y-2">
+              <span className="text-xs font-sans uppercase tracking-widest text-agrid-leaf font-semibold">
+                Software & Telemetry Schedule
+              </span>
+              <h3 className="font-serif text-2xl font-normal text-agrid-forest">
+                Monitoring & Analytics Platform Subscription
               </h3>
-              <p className="text-xs sm:text-sm text-charcoal-600 mt-1">
-                Full transparency: distinguishing confirmed hardware items from specifications currently under engineering sign-off.
+              <p className="font-sans text-xs text-agrid-secondary leading-relaxed max-w-2xl">
+                Covers live dashboard push alerts, historical microclimate logging, cloud synchronization of verified evidence, and ongoing AI edge model refinements.
               </p>
             </div>
 
-            {/* Filter Toggle */}
-            <div className="flex items-center gap-2">
-              <label className="text-xs font-semibold text-charcoal-700 flex items-center gap-2 cursor-pointer bg-brand-pale px-3 py-1.5 rounded-lg border border-brand-mint">
-                <input
-                  type="checkbox"
-                  checked={filterConfirmedOnly}
-                  onChange={(e) => setFilterConfirmedOnly(e.target.checked)}
-                  className="rounded text-brand-forest focus:ring-brand-leaf h-4 w-4"
-                />
-                <span>Show Confirmed Only</span>
-              </label>
+            <div className="lg:col-span-4 bg-white p-6 rounded-xl border border-agrid-border text-center lg:text-right space-y-1">
+              <span className="text-[10px] font-sans uppercase tracking-wider text-agrid-secondary">
+                Stated Price Range
+              </span>
+              <div className="font-mono text-2xl sm:text-3xl font-semibold text-agrid-forest">
+                ₹2,499 – ₹8,299
+              </div>
+              <div className="text-[11px] font-sans text-amber-800">
+                Billing period requires commercial confirmation
+              </div>
             </div>
           </div>
+        </div>
 
-          {/* Table */}
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-sm">
-              <thead>
-                <tr className="border-b border-brand-mint text-xs uppercase font-bold text-brand-forest">
-                  <th className="py-3 px-4 w-1/4">Specification Domain</th>
-                  <th className="py-3 px-4 w-1/4">Basic (₹50,000)</th>
-                  <th className="py-3 px-4 w-1/4">Advanced (₹80,000)</th>
-                  <th className="py-3 px-4 w-1/4">Confirmation Status</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-brand-pale">
-                {displayedSpecs.map((row, index) => {
-                  const isEditing = editingRowIndex === index;
-
-                  return (
-                    <tr key={row.feature} className="hover:bg-brand-pale/40 transition-colors">
-                      <td className="py-4 px-4 font-semibold text-brand-forest">
-                        {row.feature}
-                        {row.notes && (
-                          <div className="text-[11px] font-normal text-charcoal-500 mt-0.5">
-                            {row.notes}
-                          </div>
-                        )}
-                      </td>
-
-                      {/* Basic Column */}
-                      <td className="py-4 px-4 text-charcoal-700">
-                        {isEditing ? (
-                          <input
-                            type="text"
-                            value={row.basic}
-                            onChange={(e) => handleUpdateSpec(index, 'basic', e.target.value)}
-                            aria-label={`Edit Basic specification for ${row.feature}`}
-                            className="w-full px-2 py-1 text-xs border border-brand-leaf rounded bg-white text-charcoal-800"
-                          />
-                        ) : (
-                          <span>{row.basic}</span>
-                        )}
-                      </td>
-
-                      {/* Advanced Column */}
-                      <td className="py-4 px-4 text-charcoal-700">
-                        {isEditing ? (
-                          <input
-                            type="text"
-                            value={row.advanced}
-                            onChange={(e) => handleUpdateSpec(index, 'advanced', e.target.value)}
-                            aria-label={`Edit Advanced specification for ${row.feature}`}
-                            className="w-full px-2 py-1 text-xs border border-brand-leaf rounded bg-white text-charcoal-800"
-                          />
-                        ) : (
-                          <span>{row.advanced}</span>
-                        )}
-                      </td>
-
-                      {/* Status Column */}
-                      <td className="py-4 px-4">
-                        <div className="flex items-center gap-2">
-                          <span
-                            className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold ${
-                              row.status === 'Confirmed'
-                                ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
-                                : 'bg-amber-50 text-amber-800 border border-amber-200'
-                            }`}
-                          >
-                            {row.status === 'Confirmed' ? (
-                              <Check className="w-3 h-3 text-emerald-600" />
-                            ) : (
-                              <AlertCircle className="w-3 h-3 text-amber-600" />
-                            )}
-                            <span>{row.status}</span>
-                          </span>
-
-                          <button
-                            onClick={() => setEditingRowIndex(isEditing ? null : index)}
-                            className="text-[11px] text-brand-leaf hover:underline ml-auto"
-                          >
-                            {isEditing ? 'Save' : 'Edit Spec'}
-                          </button>
-                        </div>
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
+        {/* Detailed Specification Table with Confirmation Status */}
+        <div className="rounded-2xl border border-agrid-border bg-white overflow-hidden shadow-subtle">
+          <div className="p-6 border-b border-agrid-border/60">
+            <h3 className="font-serif text-xl text-agrid-forest">
+              Complete Specification Comparison Matrix
+            </h3>
+            <p className="text-xs font-sans text-agrid-secondary mt-1">
+              Distinguishing verified facts from parameters currently undergoing engineering sign-off.
+            </p>
           </div>
 
-          {/* Footer note */}
-          <div className="mt-4 pt-4 border-t border-brand-pale text-xs text-charcoal-500 flex items-center justify-between">
-            <span>* Specifications editable for internal review and simulation purposes.</span>
-            <span className="font-semibold text-brand-forest">Vilai Edge Product Architecture v1.0</span>
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-xs font-sans">
+              <thead>
+                <tr className="border-b border-agrid-border/60 bg-agrid-warm/50 text-agrid-forest uppercase font-semibold text-[11px]">
+                  <th className="py-3.5 px-6 w-1/4">Feature Domain</th>
+                  <th className="py-3.5 px-6 w-1/4">Basic (₹50,000)</th>
+                  <th className="py-3.5 px-6 w-1/4">Advanced (₹80,000)</th>
+                  <th className="py-3.5 px-6 w-1/4">Confirmation Status</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-agrid-border/40">
+                {specs.map((row) => (
+                  <tr key={row.feature} className="hover:bg-agrid-warm/30 transition-colors">
+                    <td className="py-4 px-6 font-medium text-agrid-text">
+                      {row.feature}
+                      {row.notes && (
+                        <div className="text-[10px] text-agrid-secondary mt-0.5 font-normal">
+                          {row.notes}
+                        </div>
+                      )}
+                    </td>
+                    <td className="py-4 px-6 text-agrid-secondary">{row.basic}</td>
+                    <td className="py-4 px-6 text-agrid-secondary">{row.advanced}</td>
+                    <td className="py-4 px-6">
+                      <span
+                        className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded text-[10px] font-medium ${
+                          row.status === 'Confirmed'
+                            ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
+                            : 'bg-amber-50 text-amber-800 border border-amber-200'
+                        }`}
+                      >
+                        {row.status === 'Confirmed' ? (
+                          <Check className="w-3 h-3 text-emerald-600" />
+                        ) : (
+                          <AlertCircle className="w-3 h-3 text-amber-600" />
+                        )}
+                        <span>{row.status}</span>
+                      </span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         </div>
 

@@ -1,108 +1,130 @@
-import { Leaf, Sprout, ShieldCheck, Target, ArrowUpRight } from 'lucide-react';
+import React from 'react';
+import { ArrowUpRight } from 'lucide-react';
 
 export const AboutSection: React.FC = () => {
   return (
-    <section id="about" className="py-24 bg-white relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          
-          {/* Left Column: Story & Mission */}
-          <div className="lg:col-span-7 space-y-6">
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand-mint text-brand-forest text-xs font-semibold border border-brand-leaf/20">
-              <Leaf className="w-3.5 h-3.5 text-brand-leaf" />
-              <span>About Vilai Edge</span>
-            </div>
+    <section id="about" className="py-24 lg:py-32 bg-white relative">
+      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+        
+        {/* Section Header */}
+        <div className="flex items-center gap-3 mb-6">
+          <span className="text-[11px] font-sans uppercase tracking-widest text-agrid-leaf font-semibold">
+            01 / Company Context
+          </span>
+          <span className="h-px w-12 bg-agrid-border"></span>
+          <span className="text-[11px] font-sans text-agrid-secondary">
+            Agricultural Robotics
+          </span>
+        </div>
 
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-brand-forest tracking-tight">
-              Cultivating Sustainable Solutions Through Intelligent Farm Robotics
+        {/* Asymmetric Editorial Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          
+          {/* Left Column: Mission Narrative */}
+          <div className="lg:col-span-7 space-y-8">
+            <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal text-agrid-forest leading-[1.12]">
+              Cultivating sustainable solutions for commercial poultry.
             </h2>
 
-            <p className="text-charcoal-700 text-base sm:text-lg leading-relaxed">
-              At <strong className="text-brand-forest font-semibold">Vilai Edge</strong>, we are dedicated to transforming commercial poultry farming through practical, technology-driven automation. Our mission is to engineer robust agricultural robotics that bridge the critical gap between intensive farm operations and reliable animal welfare oversight.
-            </p>
+            <div className="space-y-6 font-sans text-base sm:text-lg text-agrid-secondary leading-relaxed max-w-2xl">
+              <p>
+                <strong className="text-agrid-text font-medium">Vilai Edge</strong> is dedicated to practical, technology-driven agricultural automation. We develop field-tailored robotic platforms designed to support modern poultry farms in managing intensive cage-aisle environments.
+              </p>
+              <p>
+                In intensive commercial layer operations, caretakers face long aisles, thousands of birds across multi-tier batteries, and intense seasonal heat. Our focus is delivering reliable, on-device observation tools that provide timely visibility without adding operational complexity.
+              </p>
+            </div>
 
-            <p className="text-charcoal-600 text-base leading-relaxed">
-              Modern poultry production across India and global agricultural corridors faces mounting challenges: rising ambient summer temperatures, long multi-tier cage aisles, and shrinking farm labour availability. We develop field-hardened autonomous platforms like <strong>Feather Vision</strong> that bring high-frequency observation and edge intelligence directly to farm aisles—helping poultry producers protect flock welfare, streamline operations, and build a more resilient agricultural future.
-            </p>
-
-            {/* Core Values / Commitments */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
-              <div className="p-4 rounded-xl bg-brand-pale border border-brand-mint">
-                <Sprout className="w-6 h-6 text-brand-leaf mb-2" />
-                <h3 className="font-bold text-sm text-brand-forest">Sustainable AgTech</h3>
-                <p className="text-xs text-charcoal-600 mt-1">Resource-efficient robotics promoting timely care and flock resilience.</p>
+            {/* Verifiable Principles */}
+            <div className="pt-4 border-t border-agrid-border grid grid-cols-1 sm:grid-cols-2 gap-8 text-sm font-sans">
+              <div className="space-y-2">
+                <span className="text-xs font-semibold uppercase tracking-wider text-agrid-text block">
+                  Ground-Level Robotics
+                </span>
+                <p className="text-xs text-agrid-secondary leading-relaxed">
+                  Autonomous mobility designed to negotiate standard aisle widths and repetitive patrol passes safely.
+                </p>
               </div>
 
-              <div className="p-4 rounded-xl bg-brand-pale border border-brand-mint">
-                <Target className="w-6 h-6 text-brand-leaf mb-2" />
-                <h3 className="font-bold text-sm text-brand-forest">Edge Autonomy</h3>
-                <p className="text-xs text-charcoal-600 mt-1">Dependable offline inference designed specifically for agricultural sheds.</p>
-              </div>
-
-              <div className="p-4 rounded-xl bg-brand-pale border border-brand-mint">
-                <ShieldCheck className="w-6 h-6 text-brand-leaf mb-2" />
-                <h3 className="font-bold text-sm text-brand-forest">Evidence-First</h3>
-                <p className="text-xs text-charcoal-600 mt-1">Farmer alerts with photographic proof and aisle locations, not guesswork.</p>
+              <div className="space-y-2">
+                <span className="text-xs font-semibold uppercase tracking-wider text-agrid-text block">
+                  On-Device Edge Computing
+                </span>
+                <p className="text-xs text-agrid-secondary leading-relaxed">
+                  Processing vision frames locally in the shed aisle before synchronizing verified alerts to the farm manager.
+                </p>
               </div>
             </div>
 
+            <div className="pt-2">
+              <a
+                href="#feather-vision"
+                className="inline-flex items-center gap-1.5 text-xs font-sans font-medium text-agrid-leaf hover:text-agrid-forest transition-colors group"
+              >
+                <span>Read technical overview of Feather Vision</span>
+                <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </a>
+            </div>
           </div>
 
-          {/* Right Column: Visual Brand Card */}
-          <div className="lg:col-span-5">
-            <div className="relative bg-gradient-to-br from-brand-forest to-brand-dark rounded-3xl p-8 sm:p-10 text-white shadow-elevated overflow-hidden">
-              {/* Background leaf watermark */}
-              <div className="absolute -right-12 -bottom-12 w-64 h-64 opacity-10 pointer-events-none">
-                <img src="/vilai-edge-icon.png" alt="" className="w-full h-full object-contain filter invert" />
-              </div>
+          {/* Right Column: Editorial Visual Framing (Authentic Poultry Environment) */}
+          <div className="lg:col-span-5 space-y-4">
+            
+            <div className="relative rounded-2xl overflow-hidden border border-agrid-border/90 bg-agrid-warm p-2 shadow-subtle">
+              {/* Authentic Poultry Environment Imagery */}
+              <div className="aspect-[4/3] rounded-xl overflow-hidden relative bg-agrid-deep">
+                {/* SVG Farm Architectural Art / Shed Atmosphere */}
+                <svg viewBox="0 0 500 380" className="w-full h-full object-cover" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  {/* Layer shed ambient gradient */}
+                  <rect width="500" height="380" fill="#17452B" />
+                  <rect width="500" height="380" fill="url(#shedGrad)" opacity="0.6" />
+                  
+                  {/* Architectural perspective of cage aisle */}
+                  <path d="M0 380 L180 160 L320 160 L500 380 Z" fill="#0D3523" />
+                  <line x1="250" y1="160" x2="250" y2="380" stroke="#438B4C" strokeWidth="1" strokeDasharray="4 4" opacity="0.5" />
+                  
+                  {/* Battery cage rows lines */}
+                  <line x1="180" y1="160" x2="0" y2="280" stroke="#DCE5D9" strokeWidth="1" opacity="0.25" />
+                  <line x1="180" y1="180" x2="0" y2="320" stroke="#DCE5D9" strokeWidth="1" opacity="0.25" />
+                  <line x1="320" y1="160" x2="500" y2="280" stroke="#DCE5D9" strokeWidth="1" opacity="0.25" />
+                  <line x1="320" y1="180" x2="500" y2="320" stroke="#DCE5D9" strokeWidth="1" opacity="0.25" />
+                  
+                  {/* Soft ambient lighting cone */}
+                  <circle cx="250" cy="160" r="120" fill="#E8EFE4" opacity="0.1" />
 
-              <div className="relative z-10 space-y-6">
-                <div className="w-16 h-16 rounded-2xl bg-white p-2.5 shadow-md flex items-center justify-center">
-                  <img src="/vilai-edge-icon.png" alt="Vilai Edge Leaf" className="w-full h-full object-contain" />
-                </div>
+                  {/* Text overlay in visual */}
+                  <text x="30" y="50" fill="#E8EFE4" fontFamily="DM Sans" fontSize="12" letterSpacing="1.5" opacity="0.8">
+                    POULTRY SHED PERSPECTIVE
+                  </text>
+                  <text x="30" y="70" fill="#FFFFFF" fontFamily="DM Serif Display" fontSize="18">
+                    Multi-Tier Battery Cage Aisles
+                  </text>
+                  
+                  <defs>
+                    <linearGradient id="shedGrad" x1="0" y1="0" x2="500" y2="380" gradientUnits="userSpaceOnUse">
+                      <stop stopColor="#438B4C" />
+                      <stop offset="1" stopColor="#0D3523" />
+                    </linearGradient>
+                  </defs>
+                </svg>
 
-                <div>
-                  <div className="text-brand-lime text-xs font-mono uppercase font-bold tracking-wider">
-                    Our Philosophy
-                  </div>
-                  <h3 className="text-2xl font-bold mt-1 text-white">
-                    “Cultivating Sustainable Solutions”
-                  </h3>
-                </div>
-
-                <p className="text-brand-mint/90 text-sm leading-relaxed">
-                  We believe agricultural innovation must be practical for farm floor reality. By combining rugged autonomous mechanics with intelligent edge screening, Vilai Edge empowers growers to monitor thousands of birds with ease, consistency, and precision.
-                </p>
-
-                <div className="pt-4 border-t border-white/15 space-y-3">
-                  <div className="flex items-center justify-between text-xs">
-                    <span className="text-white/70">Flagship Platform</span>
-                    <span className="font-bold text-brand-lime font-mono">Feather Vision™ Rover</span>
-                  </div>
-                  <div className="flex items-center justify-between text-xs">
-                    <span className="text-white/70">Primary Market Focus</span>
-                    <span className="font-bold text-white font-mono">Commercial Layer & Tier Farms</span>
-                  </div>
-                  <div className="flex items-center justify-between text-xs">
-                    <span className="text-white/70">Engineering Base</span>
-                    <span className="font-bold text-white font-mono">India AgTech Ecosystem</span>
-                  </div>
-                </div>
-
-                <div className="pt-2">
-                  <a
-                    href="#feather-vision"
-                    className="inline-flex items-center gap-2 text-xs font-semibold text-brand-lime hover:text-white transition-colors group"
-                  >
-                    <span>Discover our technology pipeline</span>
-                    <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  </a>
+                <div className="absolute bottom-3 left-3 right-3 p-3 rounded-lg bg-white/95 backdrop-blur-xs border border-agrid-border/80 flex items-center justify-between text-[11px] font-sans">
+                  <span className="text-agrid-forest font-medium">Aisle Traversal Environment</span>
+                  <span className="text-agrid-secondary font-mono">0.8m – 1.2m Width</span>
                 </div>
               </div>
             </div>
+
+            {/* Editorial Caption */}
+            <div className="px-2 text-xs font-sans text-agrid-secondary leading-normal flex items-start justify-between">
+              <span>Commercial layer environment in South India & nationwide poultry belts.</span>
+              <span className="text-agrid-leaf font-medium ml-4 shrink-0">Field Verified</span>
+            </div>
+
           </div>
 
         </div>
+
       </div>
     </section>
   );

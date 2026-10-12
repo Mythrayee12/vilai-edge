@@ -1,108 +1,78 @@
 import React from 'react';
-import { Navigation, Camera, Filter, Cpu, BellRing, ArrowRight, CheckCircle2 } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { HOW_IT_WORKS_STEPS } from '../data/siteData';
 
-interface HowItWorksProps {
-  onOpenLiveSim: () => void;
-}
-
-export const HowItWorks: React.FC<HowItWorksProps> = ({ onOpenLiveSim }) => {
-  const stepIcons = [Navigation, Camera, Filter, Cpu, BellRing];
-
+export const HowItWorks: React.FC = () => {
   return (
-    <section id="how-it-works" className="py-24 bg-white relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="how-it-works" className="py-24 lg:py-32 bg-agrid-warm/50 border-t border-agrid-border/80 relative">
+      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
         
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-mint border border-brand-leaf/20 text-xs font-semibold text-brand-forest shadow-xs">
-            <CheckCircle2 className="w-3.5 h-3.5 text-brand-leaf" />
-            <span>End-to-End Monitoring Pipeline</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-brand-forest">
-            How Feather Vision Works
+        <div className="flex items-center gap-3 mb-6">
+          <span className="text-[11px] font-sans uppercase tracking-widest text-agrid-leaf font-semibold">
+            04 / Operational Sequence
+          </span>
+          <span className="h-px w-12 bg-agrid-border"></span>
+          <span className="text-[11px] font-sans text-agrid-secondary">
+            How It Works
+          </span>
+        </div>
+
+        {/* Editorial Headline */}
+        <div className="max-w-3xl mb-16 space-y-4">
+          <h2 className="font-serif text-4xl sm:text-5xl font-normal text-agrid-forest leading-[1.14]">
+            From aisle traversal to verified farmer alert.
           </h2>
-          <p className="text-charcoal-600 text-base sm:text-lg">
-            From autonomous aisle patrol to edge classification and instant farmer alerts in five seamless stages.
+          <p className="font-sans text-base sm:text-lg text-agrid-secondary leading-relaxed">
+            The five-stage monitoring pipeline that executes continuous screening while operating on an offline edge architecture.
           </p>
         </div>
 
-        {/* 5-Step Pipeline Flow */}
-        <div className="relative">
-          {/* Connecting line (desktop) */}
-          <div className="hidden lg:block absolute top-1/2 left-8 right-8 h-1 bg-gradient-to-r from-brand-forest via-brand-leaf to-brand-fresh -translate-y-12 z-0 opacity-20"></div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6 relative z-10">
-            {HOW_IT_WORKS_STEPS.map((item, index) => {
-              const Icon = stepIcons[index];
-              return (
-                <div
-                  key={item.step}
-                  className="bg-white rounded-2xl p-6 shadow-card border border-brand-mint hover:border-brand-leaf hover:shadow-elevated transition-all duration-300 flex flex-col justify-between group relative"
-                >
-                  {/* Step pill */}
-                  <div>
-                    <div className="flex items-center justify-between mb-4">
-                      <div className="w-12 h-12 rounded-xl bg-brand-mint text-brand-forest border border-brand-leaf/30 flex items-center justify-center group-hover:bg-brand-forest group-hover:text-white transition-all shadow-xs">
-                        <Icon className="w-6 h-6" />
-                      </div>
-                      <span className="text-2xl font-black text-brand-leaf/30 group-hover:text-brand-leaf transition-colors font-mono">
-                        {item.step}
-                      </span>
-                    </div>
-
-                    <span className="inline-block text-[10px] font-bold uppercase tracking-wider text-brand-leaf bg-brand-pale px-2 py-0.5 rounded border border-brand-mint mb-2">
-                      {item.badge}
-                    </span>
-
-                    <h3 className="text-lg font-bold text-brand-forest mb-1">
-                      {item.title}
-                    </h3>
-                    <div className="text-xs font-semibold text-brand-dark/70 mb-3">
-                      {item.subtitle}
-                    </div>
-
-                    <p className="text-xs text-charcoal-600 leading-relaxed">
-                      {item.description}
-                    </p>
-                  </div>
-
-                  {/* Flow footer indicator */}
-                  <div className="pt-4 mt-4 border-t border-brand-pale flex items-center justify-between text-[11px] text-charcoal-500">
-                    <span className="font-mono text-brand-forest font-semibold">Stage {index + 1} of 5</span>
-                    {index < 4 ? (
-                      <ArrowRight className="w-3.5 h-3.5 text-brand-leaf" />
-                    ) : (
-                      <span className="text-brand-fresh font-bold">Live Alert</span>
-                    )}
-                  </div>
+        {/* Linear Editorial Step Timeline */}
+        <div className="grid grid-cols-1 md:grid-cols-5 gap-6 relative">
+          {HOW_IT_WORKS_STEPS.map((step, idx) => (
+            <div
+              key={step.step}
+              className="bg-white rounded-xl border border-agrid-border p-6 shadow-subtle flex flex-col justify-between space-y-6"
+            >
+              <div>
+                <div className="flex items-center justify-between pb-4 border-b border-agrid-border/60 mb-4">
+                  <span className="font-mono text-sm text-agrid-leaf font-semibold">
+                    {step.step}
+                  </span>
+                  <span className="text-[10px] font-sans uppercase tracking-wider text-agrid-secondary">
+                    {step.badge}
+                  </span>
                 </div>
-              );
-            })}
-          </div>
+
+                <h3 className="font-serif text-xl font-normal text-agrid-forest mb-1">
+                  {step.title}
+                </h3>
+                <div className="text-xs font-sans text-agrid-leaf font-medium mb-3">
+                  {step.subtitle}
+                </div>
+                <p className="font-sans text-xs text-agrid-secondary leading-relaxed">
+                  {step.description}
+                </p>
+              </div>
+
+              <div className="pt-4 border-t border-agrid-border/60 flex items-center justify-between text-[11px] text-agrid-secondary font-sans">
+                <span>Stage {idx + 1} of 5</span>
+                {idx < 4 && <ArrowRight className="w-3.5 h-3.5 text-agrid-border" />}
+              </div>
+            </div>
+          ))}
         </div>
 
-        {/* Interactive Dashboard Alert Preview Card Banner */}
-        <div className="mt-14 bg-brand-pale rounded-2xl p-6 sm:p-8 border border-brand-leaf/25 flex flex-col md:flex-row items-center justify-between gap-6">
-          <div className="space-y-1 text-center md:text-left">
-            <div className="text-xs font-bold uppercase tracking-wider text-brand-leaf">
-              “Evidence, Not Just An Alert”
-            </div>
-            <h4 className="text-xl font-bold text-brand-forest">
-              Experience the Live Farmer Dashboard Alert
-            </h4>
-            <p className="text-sm text-charcoal-600 max-w-2xl">
-              See how a timestamped alert with bird frame evidence and microclimate parameters looks on the farmer screen.
-            </p>
+        {/* Edge Pipeline Verification Callout */}
+        <div className="mt-12 p-6 rounded-xl border border-agrid-border bg-white flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="text-xs font-sans text-agrid-secondary space-y-1">
+            <strong className="text-agrid-forest block font-medium">Offline Edge Computing Guarantee</strong>
+            <span>Initial frame classification and "Chicken Gate" filtering execute on the rover hardware inside the shed.</span>
           </div>
-
-          <button
-            onClick={onOpenLiveSim}
-            className="px-6 py-3.5 rounded-xl font-semibold text-white bg-brand-forest hover:bg-brand-dark shadow-sm hover:shadow transition-all flex items-center gap-2 whitespace-nowrap"
-          >
-            <BellRing className="w-4 h-4 text-brand-lime" />
-            <span>Launch Live Alert Simulator</span>
-          </button>
+          <div className="text-xs font-sans font-medium text-agrid-leaf px-3 py-1.5 rounded-full bg-agrid-sage/50 border border-agrid-border">
+            Field-Tested Pipeline Architecture
+          </div>
         </div>
 
       </div>

@@ -1,143 +1,122 @@
 import React from 'react';
-import { AlertTriangle, EyeOff, Clock, TrendingDown, ArrowRight, CheckCircle, ShieldAlert, Sparkles } from 'lucide-react';
-import { PROBLEMS_SOLVED } from '../data/siteData';
 
 export const ProblemsSolved: React.FC = () => {
   return (
-    <section className="py-24 bg-brand-pale/40 border-t border-brand-mint">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="py-24 lg:py-32 bg-agrid-warm/40 border-t border-agrid-border/70 relative">
+      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
         
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-brand-leaf/20 text-xs font-semibold text-brand-forest shadow-xs">
-            <ShieldAlert className="w-3.5 h-3.5 text-amber-600" />
-            <span>Operational Challenges in Modern Poultry</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-brand-forest">
-            The Hidden Cost of Delayed Aisle Detection
+        <div className="flex items-center gap-3 mb-6">
+          <span className="text-[11px] font-sans uppercase tracking-widest text-agrid-leaf font-semibold">
+            02 / Field Realities
+          </span>
+          <span className="h-px w-12 bg-agrid-border"></span>
+          <span className="text-[11px] font-sans text-agrid-secondary">
+            Operational Challenges
+          </span>
+        </div>
+
+        {/* Editorial Headline */}
+        <div className="max-w-3xl mb-16 space-y-4">
+          <h2 className="font-serif text-4xl sm:text-5xl font-normal text-agrid-forest leading-[1.14]">
+            Inspection challenges across long battery aisles.
           </h2>
-          <p className="text-charcoal-600 text-base sm:text-lg">
-            High bird density, long narrow aisles, and harsh climate conditions create critical inspection bottlenecks for commercial farms.
+          <p className="font-sans text-base sm:text-lg text-agrid-secondary leading-relaxed">
+            In modern commercial poultry houses, dense housing and extensive aisle lengths create physical bottlenecks for continuous caretaker observation.
           </p>
         </div>
 
-        {/* 4 Visual Problem-to-Solution Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
-          {PROBLEMS_SOLVED.map((item, index) => {
-            const icons = [AlertTriangle, EyeOff, Clock, TrendingDown];
-            const Icon = icons[index % icons.length];
+        {/* Asymmetric 3-Part Editorial Presentation */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch mb-16">
+          
+          {/* Challenge 1 */}
+          <div className="lg:col-span-4 bg-white p-8 rounded-2xl border border-agrid-border shadow-subtle flex flex-col justify-between">
+            <div className="space-y-4">
+              <span className="text-xs font-mono text-agrid-leaf font-semibold">01 / AISLE DYNAMICS</span>
+              <h3 className="font-serif text-2xl font-normal text-agrid-forest">
+                Manual inspection fatigue in long aisles
+              </h3>
+              <p className="font-sans text-sm text-agrid-secondary leading-relaxed">
+                Farm staff must physically walk hundreds of metres of narrow aisles between battery cages multiple times daily. In high ambient heat, fatigue leads to hurried or periodic passes.
+              </p>
+            </div>
+            <div className="pt-6 mt-6 border-t border-agrid-border/60 text-xs font-sans text-agrid-text font-medium">
+              Feather Vision solution: Consistent autonomous aisle traversal.
+            </div>
+          </div>
 
-            return (
-              <div
-                key={item.title}
-                className="bg-white rounded-2xl p-7 sm:p-8 shadow-card border border-brand-mint hover:shadow-elevated transition-all duration-300 relative overflow-hidden group"
-              >
-                {/* Top accent badge */}
-                <div className="flex items-center justify-between mb-5">
-                  <div className="w-12 h-12 rounded-xl bg-red-50 text-red-600 border border-red-100 flex items-center justify-center group-hover:scale-105 transition-transform">
-                    <Icon className="w-6 h-6" />
-                  </div>
-                  <span className="text-xs font-semibold font-mono text-charcoal-500 bg-brand-pale px-2.5 py-1 rounded">
-                    Challenge #{index + 1}
-                  </span>
-                </div>
+          {/* Challenge 2 */}
+          <div className="lg:col-span-4 bg-white p-8 rounded-2xl border border-agrid-border shadow-subtle flex flex-col justify-between">
+            <div className="space-y-4">
+              <span className="text-xs font-mono text-agrid-leaf font-semibold">02 / VERTICAL VISIBILITY</span>
+              <h3 className="font-serif text-2xl font-normal text-agrid-forest">
+                Limited visibility across multi-tier batteries
+              </h3>
+              <p className="font-sans text-sm text-agrid-secondary leading-relaxed">
+                Dense cage batteries stack birds 3 to 4 tiers high. Caretakers at ground level cannot easily maintain eye-level surveillance of upper or bottom tiers simultaneously.
+              </p>
+            </div>
+            <div className="pt-6 mt-6 border-t border-agrid-border/60 text-xs font-sans text-agrid-text font-medium">
+              Feather Vision solution: Multi-tier continuous optical screening.
+            </div>
+          </div>
 
-                <h3 className="text-xl font-bold text-brand-forest mb-4">
-                  {item.title}
-                </h3>
+          {/* Challenge 3 */}
+          <div className="lg:col-span-4 bg-white p-8 rounded-2xl border border-agrid-border shadow-subtle flex flex-col justify-between">
+            <div className="space-y-4">
+              <span className="text-xs font-mono text-agrid-leaf font-semibold">03 / AMBIENT SURVEILLANCE</span>
+              <h3 className="font-serif text-2xl font-normal text-agrid-forest">
+                Delayed awareness of microclimate extremes
+              </h3>
+              <p className="font-sans text-sm text-agrid-secondary leading-relaxed">
+                Localised ventilation dead-zones and rapid summer heat spikes can cause bird lethargy or panting hours before a caretaker returns to that specific aisle section.
+              </p>
+            </div>
+            <div className="pt-6 mt-6 border-t border-agrid-border/60 text-xs font-sans text-agrid-text font-medium">
+              Feather Vision solution: Integrated digital temp & humidity telemetry.
+            </div>
+          </div>
 
-                {/* Problem vs Solution Split */}
-                <div className="space-y-4">
-                  {/* The Problem */}
-                  <div className="p-3.5 rounded-xl bg-red-50/50 border border-red-100/80 text-xs sm:text-sm">
-                    <div className="flex items-center gap-1.5 font-bold text-red-700 mb-1">
-                      <AlertTriangle className="w-3.5 h-3.5" />
-                      <span>THE BOTTLENECK</span>
-                    </div>
-                    <p className="text-charcoal-700 leading-relaxed">
-                      {item.problem}
-                    </p>
-                  </div>
-
-                  {/* Flow arrow */}
-                  <div className="flex items-center justify-center">
-                    <div className="flex items-center gap-1 text-[11px] font-semibold text-brand-leaf bg-brand-mint px-3 py-1 rounded-full">
-                      <span>Feather Vision Resolution</span>
-                      <ArrowRight className="w-3 h-3" />
-                    </div>
-                  </div>
-
-                  {/* The Solution */}
-                  <div className="p-3.5 rounded-xl bg-brand-pale border border-brand-leaf/20 text-xs sm:text-sm">
-                    <div className="flex items-center gap-1.5 font-bold text-brand-forest mb-1">
-                      <CheckCircle className="w-3.5 h-3.5 text-brand-fresh" />
-                      <span>AUTONOMOUS RESOLUTION</span>
-                    </div>
-                    <p className="text-charcoal-700 leading-relaxed">
-                      {item.solution}
-                    </p>
-                  </div>
-                </div>
-
-                {/* Key Metric highlight */}
-                <div className="mt-5 pt-4 border-t border-brand-mint flex items-center justify-between text-xs">
-                  <span className="text-charcoal-500">Measurable Impact:</span>
-                  <span className="font-semibold text-brand-forest font-mono">{item.metric}</span>
-                </div>
-              </div>
-            );
-          })}
         </div>
 
-        {/* Real Farm Scenario Case Box (from pitch deck: 10,000-bird farm heat stress) */}
-        <div className="bg-gradient-to-br from-brand-forest to-[#0B2A15] rounded-3xl p-8 sm:p-10 text-white shadow-elevated relative overflow-hidden">
-          <div className="absolute right-0 top-0 w-96 h-96 bg-brand-fresh/10 rounded-full blur-3xl pointer-events-none"></div>
-
-          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        {/* Illustrative 10,000-Bird Commercial Case (Carefully framed as illustrative, not guaranteed) */}
+        <div className="bg-white rounded-2xl border border-agrid-border p-8 sm:p-10 shadow-subtle">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             
-            <div className="lg:col-span-7 space-y-4">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-lime/20 text-brand-lime text-xs font-semibold font-mono">
-                <Sparkles className="w-3.5 h-3.5" />
-                <span>REALISTIC INDUSTRY IMPACT SCENARIO</span>
-              </div>
-              <h3 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-                10,000-Bird Commercial Farm: The Real Cost of Summer Heat Stress
+            <div className="lg:col-span-7 space-y-3">
+              <span className="text-xs font-sans uppercase tracking-widest text-agrid-leaf font-semibold">
+                Illustrative Farm Scenario • Pitch Deck Benchmark
+              </span>
+              <h3 className="font-serif text-2xl sm:text-3xl font-normal text-agrid-forest">
+                10,000-bird layer farm: The impact of extreme summer heat
               </h3>
-              <p className="text-brand-mint/90 text-sm sm:text-base leading-relaxed">
-                During severe summer spikes, poultry mortality can jump from a typical 3–4% baseline to 10–20% if ventilation failure or heat exhaustion is detected too late. Early microclimate awareness and bird screening allow timely intervention.
+              <p className="font-sans text-sm text-agrid-secondary leading-relaxed max-w-xl">
+                During acute summer heat, unmonitored temperature spikes can elevate flock mortality from typical baseline levels (~3–4%) to 10–20% in severely affected sheds. Timely awareness allows caretakers to engage fans, foggers, or emergency measures before losses escalate.
               </p>
-
-              <div className="pt-2 text-xs text-brand-mint/70">
-                * Illustrative scenario from field data: 10% mortality = 1,000 birds lost. At 2 kg/bird × ₹150/kg live-bird value = ₹300 per bird = ₹3,00,000 total potential loss per batch.
+              <div className="text-[11px] font-sans text-agrid-secondary italic pt-1">
+                * Illustrative scenario from field calculations (1,000 birds at 2 kg × ₹150/kg = ₹3,00,000 value at risk). Not a guarantee of specific financial savings.
               </div>
             </div>
 
-            <div className="lg:col-span-5 bg-white/10 backdrop-blur-md rounded-2xl p-6 border border-white/20 space-y-4">
-              <div className="text-xs uppercase font-mono tracking-wider text-brand-lime font-bold">
-                Financial Risk Breakdown
+            <div className="lg:col-span-5 bg-agrid-warm/80 rounded-xl p-6 border border-agrid-border/70 space-y-3 font-sans text-xs">
+              <div className="text-xs font-medium text-agrid-forest uppercase tracking-wider pb-2 border-b border-agrid-border/60">
+                Documented Field Parameters
               </div>
-
-              <div className="space-y-3 text-sm">
-                <div className="flex justify-between items-center py-2 border-b border-white/10">
-                  <span className="text-white/80">Normal Mortality Baseline:</span>
-                  <span className="font-mono font-bold text-white">~3%</span>
-                </div>
-                <div className="flex justify-between items-center py-2 border-b border-white/10">
-                  <span className="text-amber-300">Severe Summer Heat Risk:</span>
-                  <span className="font-mono font-bold text-amber-300">10% – 20%</span>
-                </div>
-                <div className="flex justify-between items-center py-2 border-b border-white/10">
-                  <span className="text-white/80">Excess Birds at Risk:</span>
-                  <span className="font-mono font-bold text-white">~700 to 1,000 birds</span>
-                </div>
-                <div className="flex justify-between items-center py-2 bg-brand-fresh/20 px-3 rounded-lg border border-brand-fresh/30">
-                  <span className="font-bold text-white">Potential Value at Risk:</span>
-                  <span className="font-mono font-extrabold text-brand-lime text-base sm:text-lg">₹3,00,000 / batch</span>
-                </div>
+              <div className="flex justify-between py-1 border-b border-agrid-border/40">
+                <span className="text-agrid-secondary">Baseline Mortality Baseline:</span>
+                <span className="font-mono font-medium text-agrid-text">~3%</span>
               </div>
-
-              <div className="text-[11px] text-white/70 italic text-center">
-                Early awareness enables faster fan, fogger, or manual intervention.
+              <div className="flex justify-between py-1 border-b border-agrid-border/40">
+                <span className="text-agrid-secondary">Severe Heat Risk Mortality:</span>
+                <span className="font-mono font-medium text-amber-800">10% – 20%</span>
+              </div>
+              <div className="flex justify-between py-1 border-b border-agrid-border/40">
+                <span className="text-agrid-secondary">Live-Bird Value Assumption:</span>
+                <span className="font-mono font-medium text-agrid-text">2 kg × ₹150/kg (₹300/bird)</span>
+              </div>
+              <div className="flex justify-between pt-2 text-agrid-forest font-medium">
+                <span>Value at Risk (1,000 Birds):</span>
+                <span className="font-mono text-sm font-semibold">₹3,00,000 / batch</span>
               </div>
             </div>
 
