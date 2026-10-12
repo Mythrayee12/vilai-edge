@@ -71,3 +71,40 @@
   background-size: 20px 20px;
   background-opacity: 0.05;
 }
+
+/* AryaServ-inspired Sleek Emerald Scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F4F8F4;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2E8B32;
+  border-radius: 9999px;
+  border: 2px solid #F4F8F4;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #103D20;
+}
+
+/* Infinite Marquee Ticker (AryaServ ribbon) */
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 26s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+

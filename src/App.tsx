@@ -76,9 +76,6 @@ const AppContent: React.FC = () => {
               <HomePage
                 onDiscussFarm={handleDiscussFarm}
                 onExploreClick={handleExploreClick}
-                onDiscussFarmRequirements={handleDiscussFarmRequirements}
-                formConfigPrefill={formConfigPrefill}
-                onOpenPrivacy={() => setLegalModalType('privacy')}
               />
             }
           />

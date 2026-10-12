@@ -18,9 +18,9 @@ export const RoverShowcase: React.FC<RoverShowcaseProps> = ({ actualSrc }) => {
           </span>
           <span className="font-bold text-agrid-forest tracking-tight">FEATHER VISION • ROVER FV-01</span>
         </div>
-        <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-agrid-sage text-agrid-forest font-mono text-[11px] font-semibold border border-agrid-border">
-          <Radio className="w-3 h-3 text-agrid-leaf animate-pulse" />
-          <span>AUTONOMOUS PATROL</span>
+        <div className="flex items-center gap-1.5 text-agrid-leaf font-mono text-[11px] font-semibold">
+          <Radio className="w-3.5 h-3.5 animate-pulse" />
+          <span>LIVE TELEMETRY STREAM</span>
         </div>
       </div>
 
@@ -142,7 +142,7 @@ export const RoverShowcase: React.FC<RoverShowcaseProps> = ({ actualSrc }) => {
       </div>
 
       {/* Bottom Technical Spec Pill */}
-      <div className="mt-4 p-3 rounded-2xl bg-agrid-sage/70 border border-agrid-border flex items-center justify-between text-xs font-sans">
+      <div className="mt-4 pt-3 border-t border-agrid-border flex items-center justify-between text-xs font-sans">
         <div className="flex items-center gap-2 text-agrid-forest font-semibold">
           <CheckCircle2 className="w-4 h-4 text-agrid-leaf" />
           <span>Feather Vision Autonomous Unit</span>

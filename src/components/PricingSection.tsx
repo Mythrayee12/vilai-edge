@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowUpRight, Check, Minus, Sparkles } from 'lucide-react';
+import { ArrowUpRight, Check, Minus } from 'lucide-react';
 import { SPEC_COMPARISON } from '../data/siteData';
 import { RoverImagePlaceholder } from './RoverImagePlaceholder';
 
@@ -128,22 +128,12 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onRequestQuote }
           </div>
 
           {/* Feather Vision Advanced — ₹80,000 (Commercial High-Density Package) */}
-          <div className="bg-white rounded-3xl border-2 border-[#2E8B32] p-8 shadow-elevated flex flex-col justify-between space-y-8 relative">
-            
-            {/* Top Recommended Tag */}
-            <div className="absolute -top-3.5 right-8 bg-[#103D20] text-[#8BC34A] text-[11px] font-sans font-bold uppercase tracking-wider py-1 px-4 rounded-full shadow-subtle flex items-center gap-1.5 border border-[#2E8B32]">
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>Full Commercial Capability</span>
-            </div>
-
+          <div className="bg-white rounded-3xl border-2 border-[#2E8B32] p-8 shadow-elevated flex flex-col justify-between space-y-8">
             <div className="space-y-6">
               
-              <div className="flex items-center justify-between pb-4 border-b border-[#CFE6D4]">
+              <div className="pb-4 border-b border-[#CFE6D4]">
                 <span className="text-xs font-mono uppercase tracking-wider text-[#2E8B32] font-bold">
-                  HIGH-DENSITY BATTERY TIER
-                </span>
-                <span className="text-[11px] font-sans font-bold text-[#103D20] bg-[#E8F5E9] px-3 py-1 rounded-full border border-[#2E8B32]/40">
-                  Commercial Layer Sheds (50k+ Birds)
+                  COMMERCIAL HIGH-DENSITY BATTERY TIER (50K+ BIRDS)
                 </span>
               </div>
 
