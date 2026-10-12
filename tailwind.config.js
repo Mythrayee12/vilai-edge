@@ -8,15 +8,19 @@ export default {
     extend: {
       colors: {
         agrid: {
-          forest: '#17452B',
+          forest: '#103D20',
           deep: '#0D3523',
-          leaf: '#438B4C',
-          sage: '#E8EFE4',
-          warm: '#F8F7F1',
+          leaf: '#2E8B32',
+          vibrant: '#22C55E',
+          fresh: '#4CAF50',
+          lime: '#8BC34A',
+          sage: '#E8F5E9',
+          warm: '#F8FAF7',
           white: '#FFFFFF',
-          text: '#26342B',
-          secondary: '#68746B',
-          border: '#DCE5D9',
+          text: '#172B1E',
+          secondary: '#556B5A',
+          border: '#CFE6D4',
+          'border-strong': '#9FD1A7',
         },
       },
       fontFamily: {
@@ -24,8 +28,9 @@ export default {
         sans: ['"DM Sans"', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
       },
       boxShadow: {
-        'subtle': '0 1px 3px rgba(38, 52, 43, 0.05)',
-        'elevated': '0 8px 24px -4px rgba(23, 69, 43, 0.08)',
+        'subtle': '0 2px 6px rgba(16, 61, 32, 0.06)',
+        'elevated': '0 10px 30px -4px rgba(16, 61, 32, 0.12)',
+        'vibrant': '0 0 20px rgba(46, 139, 50, 0.18)',
       }
     },
   },

@@ -31,8 +31,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onDiscussFarm }) => {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled
-          ? 'bg-white/95 backdrop-blur-md border-b border-agrid-border/80 py-3.5 shadow-subtle'
-          : 'bg-white/80 backdrop-blur-sm border-b border-transparent py-5'
+          ? 'bg-white/95 backdrop-blur-md border-b-2 border-agrid-border py-3.5 shadow-subtle'
+          : 'bg-white/90 backdrop-blur-sm border-b-2 border-agrid-border/60 py-4.5'
       }`}
     >
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
@@ -73,7 +73,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onDiscussFarm }) => {
             <a
               href="#contact"
               onClick={onDiscussFarm}
-              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full text-xs font-sans font-medium text-white bg-agrid-forest hover:bg-agrid-deep transition-all duration-200 shadow-subtle group"
+              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full text-xs font-sans font-semibold text-white bg-agrid-forest hover:bg-agrid-leaf border border-agrid-border-strong transition-all duration-200 shadow-subtle group"
             >
               <span>Discuss Your Farm</span>
               <ArrowUpRight className="w-3.5 h-3.5 text-agrid-sage transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

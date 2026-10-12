@@ -70,7 +70,7 @@ export const AboutSection: React.FC = () => {
           {/* Right Column: Editorial Visual Framing (Authentic Poultry Environment) */}
           <div className="lg:col-span-5 space-y-4">
             
-            <div className="relative rounded-2xl overflow-hidden border border-agrid-border/90 bg-agrid-warm p-2 shadow-subtle">
+            <div className="relative rounded-3xl overflow-hidden border-2 border-agrid-border-strong bg-white p-3 shadow-elevated">
               {/* Authentic Poultry Environment Imagery */}
               <div className="aspect-[4/3] rounded-xl overflow-hidden relative bg-agrid-deep">
                 {/* SVG Farm Architectural Art / Shed Atmosphere */}
