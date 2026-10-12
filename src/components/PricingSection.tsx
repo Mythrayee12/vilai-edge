@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowUpRight, Check, AlertCircle } from 'lucide-react';
+import { ArrowUpRight, Check } from 'lucide-react';
 import { SPEC_COMPARISON } from '../data/siteData';
 import { RoverImagePlaceholder } from './RoverImagePlaceholder';
 
@@ -224,55 +224,48 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onRequestQuote }
           </div>
         </div>
 
-        {/* Detailed Specification Table with Confirmation Status */}
-        <div className="rounded-2xl border border-agrid-border bg-white overflow-hidden shadow-subtle">
-          <div className="p-6 border-b border-agrid-border/60">
-            <h3 className="font-serif text-xl text-agrid-forest">
-              Complete Specification Comparison Matrix
+        {/* Detailed 3-Column Specification Comparison Table */}
+        <div className="rounded-3xl border-2 border-[#2E8B32]/40 bg-white overflow-hidden shadow-elevated">
+          <div className="p-6 sm:p-8 border-b-2 border-[#CFE6D4] bg-[#F8FAF7]">
+            <h3 className="font-serif text-2xl text-[#103D20]">
+              Specification & Feature Comparison Matrix
             </h3>
-            <p className="text-xs font-sans text-agrid-secondary mt-1">
-              Distinguishing verified facts from parameters currently undergoing engineering sign-off.
+            <p className="text-xs font-sans text-[#556B5A] mt-1">
+              Compare hardware inclusions, autonomous features, and sensor specifications across deployment tiers.
             </p>
           </div>
 
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs font-sans">
               <thead>
-                <tr className="border-b border-agrid-border/60 bg-agrid-warm/50 text-agrid-forest uppercase font-semibold text-[11px]">
-                  <th className="py-3.5 px-6 w-1/4">Feature Domain</th>
-                  <th className="py-3.5 px-6 w-1/4">Basic (₹50,000)</th>
-                  <th className="py-3.5 px-6 w-1/4">Advanced (₹80,000)</th>
-                  <th className="py-3.5 px-6 w-1/4">Confirmation Status</th>
+                <tr className="border-b-2 border-[#CFE6D4] bg-[#E8F5E9]/60 text-[#103D20] uppercase font-bold text-[11px]">
+                  <th className="py-4 px-6 w-1/3">Feature & Capability</th>
+                  <th className="py-4 px-6 w-1/3">Feather Vision Basic (₹50,000)</th>
+                  <th className="py-4 px-6 w-1/3">Feather Vision Advanced (₹80,000)</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-agrid-border/40">
+              <tbody className="divide-y divide-[#CFE6D4]/80">
                 {specs.map((row) => (
-                  <tr key={row.feature} className="hover:bg-agrid-warm/30 transition-colors">
-                    <td className="py-4 px-6 font-medium text-agrid-text">
+                  <tr key={row.feature} className="hover:bg-[#F8FAF7] transition-colors">
+                    <td className="py-4 px-6 font-semibold text-[#103D20]">
                       {row.feature}
                       {row.notes && (
-                        <div className="text-[10px] text-agrid-secondary mt-0.5 font-normal">
+                        <div className="text-[11px] text-[#556B5A] mt-0.5 font-normal">
                           {row.notes}
                         </div>
                       )}
                     </td>
-                    <td className="py-4 px-6 text-agrid-secondary">{row.basic}</td>
-                    <td className="py-4 px-6 text-agrid-secondary">{row.advanced}</td>
-                    <td className="py-4 px-6">
-                      <span
-                        className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded text-[10px] font-medium ${
-                          row.status === 'Confirmed'
-                            ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
-                            : 'bg-amber-50 text-amber-800 border border-amber-200'
-                        }`}
-                      >
-                        {row.status === 'Confirmed' ? (
-                          <Check className="w-3 h-3 text-emerald-600" />
-                        ) : (
-                          <AlertCircle className="w-3 h-3 text-amber-600" />
-                        )}
-                        <span>{row.status}</span>
-                      </span>
+                    <td className="py-4 px-6 text-[#172B1E]">
+                      <div className="flex items-start gap-2">
+                        <Check className="w-4 h-4 text-[#2E8B32] shrink-0 mt-0.5" />
+                        <span>{row.basic}</span>
+                      </div>
+                    </td>
+                    <td className="py-4 px-6 text-[#172B1E]">
+                      <div className="flex items-start gap-2">
+                        <Check className="w-4 h-4 text-[#2E8B32] shrink-0 mt-0.5" />
+                        <span>{row.advanced}</span>
+                      </div>
                     </td>
                   </tr>
                 ))}
