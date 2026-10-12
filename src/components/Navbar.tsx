@@ -1,14 +1,17 @@
 import React, { useState, useEffect } from 'react';
+import { NavLink, Link, useNavigate, useLocation } from 'react-router-dom';
 import { Menu, X, ArrowUpRight } from 'lucide-react';
 
 interface NavbarProps {
-  onDiscussFarm: () => void;
-  onExploreClick: () => void;
+  onDiscussFarm?: () => void;
+  onExploreClick?: () => void;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({ onDiscussFarm }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const location = useLocation();
+  const navigate = useNavigate();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -18,13 +21,19 @@ export const Navbar: React.FC<NavbarProps> = ({ onDiscussFarm }) => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  // Close mobile menu on route change
+  useEffect(() => {
+    setMobileMenuOpen(false);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, [location.pathname]);
+
   const navLinks = [
-    { label: 'About Us', href: '#about' },
-    { label: 'Feather Vision', href: '#feather-vision' },
-    { label: 'How It Works', href: '#how-it-works' },
-    { label: 'Configurations', href: '#configurations' },
-    { label: 'Services', href: '#services' },
-    { label: 'Contact', href: '#contact' },
+    { label: 'Home', path: '/' },
+    { label: 'Technology', path: '/technology' },
+    { label: 'Configurations', path: '/configurations' },
+    { label: 'Services', path: '/services' },
+    { label: 'About', path: '/about' },
+    { label: 'Contact', path: '/contact' },
   ];
 
   return (
@@ -39,7 +48,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onDiscussFarm }) => {
         <div className="flex items-center justify-between">
           
           {/* Vilai Edge Logo & Brand Identity */}
-          <a href="#" className="flex items-center gap-3.5 group focus:outline-none">
+          <Link to="/" className="flex items-center gap-3.5 group focus:outline-none">
             <img
               src="/vilai-edge-icon.png"
               alt="Vilai Edge Leaf Emblem"
@@ -53,74 +62,94 @@ export const Navbar: React.FC<NavbarProps> = ({ onDiscussFarm }) => {
                 Cultivating Sustainable Solutions
               </span>
             </div>
-          </a>
+          </Link>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center space-x-8 text-[13px] font-sans font-medium text-agrid-text">
+          {/* Desktop Multi-Page Navigation */}
+          <nav className="hidden lg:flex items-center space-x-7 text-xs sm:text-sm font-sans font-medium text-agrid-text">
             {navLinks.map((link) => (
-              <a
-                key={link.label}
-                href={link.href}
-                className="text-agrid-text/80 hover:text-agrid-forest transition-colors relative py-1 hover:underline underline-offset-4 decoration-agrid-leaf/50"
+              <NavLink
+                key={link.path}
+                to={link.path}
+                className={({ isActive }) =>
+                  `transition-all py-1 border-b-2 ${
+                    isActive
+                      ? 'text-[#2E8B32] font-bold border-[#2E8B32]'
+                      : 'text-[#172B1E] hover:text-[#2E8B32] border-transparent hover:border-[#2E8B32]/40'
+                  }`
+                }
               >
                 {link.label}
-              </a>
+              </NavLink>
             ))}
           </nav>
 
-          {/* Single Prominent Enquiry Action */}
-          <div className="hidden sm:flex items-center gap-4">
-            <a
-              href="#contact"
-              onClick={onDiscussFarm}
-              className="btn-primary-green inline-flex items-center gap-1.5 px-6 py-2.5 rounded-full text-xs font-sans font-bold shadow-subtle group"
+          {/* Right Action Button */}
+          <div className="hidden lg:flex items-center">
+            <button
+              onClick={() => {
+                if (onDiscussFarm) {
+                  onDiscussFarm();
+                } else if (location.pathname === '/') {
+                  const contactElem = document.getElementById('contact');
+                  if (contactElem) contactElem.scrollIntoView({ behavior: 'smooth' });
+                } else {
+                  navigate('/contact');
+                }
+              }}
+              className="btn-primary-green px-5 py-2.5 rounded-full text-xs font-sans font-bold flex items-center gap-1.5 shadow-subtle cursor-pointer"
             >
               <span>Discuss Your Farm</span>
-              <ArrowUpRight className="w-3.5 h-3.5 text-[#8BC34A] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </a>
-          </div>
-
-          {/* Mobile Hamburger Toggle */}
-          <div className="flex lg:hidden items-center">
-            <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              aria-label="Toggle navigation"
-              className="p-2 text-agrid-forest hover:bg-agrid-warm rounded-lg focus:outline-none"
-            >
-              {mobileMenuOpen ? <X className="w-6 h-6 stroke-[1.5]" /> : <Menu className="w-6 h-6 stroke-[1.5]" />}
+              <ArrowUpRight className="w-3.5 h-3.5 text-[#8BC34A]" />
             </button>
           </div>
+
+          {/* Mobile Menu Button */}
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            className="lg:hidden p-2 rounded-lg text-agrid-forest hover:bg-agrid-warm transition-colors"
+            aria-label="Toggle navigation"
+          >
+            {mobileMenuOpen ? <X className="w-6 h-6 stroke-[1.5]" /> : <Menu className="w-6 h-6 stroke-[1.5]" />}
+          </button>
 
         </div>
       </div>
 
-      {/* Mobile Drawer */}
+      {/* Mobile Multi-Page Dropdown */}
       {mobileMenuOpen && (
-        <div className="lg:hidden border-b border-agrid-border bg-white px-6 pt-4 pb-6 shadow-elevated">
+        <div className="lg:hidden bg-white border-b-2 border-agrid-border px-6 py-6 space-y-4 shadow-elevated">
           <nav className="flex flex-col space-y-3 font-sans text-sm">
             {navLinks.map((link) => (
-              <a
-                key={link.label}
-                href={link.href}
+              <NavLink
+                key={link.path}
+                to={link.path}
                 onClick={() => setMobileMenuOpen(false)}
-                className="py-2 text-agrid-text hover:text-agrid-forest border-b border-agrid-border/30"
+                className={({ isActive }) =>
+                  `py-2 px-3 rounded-xl transition-colors ${
+                    isActive
+                      ? 'bg-[#E8F5E9] text-[#103D20] font-bold'
+                      : 'text-agrid-text hover:bg-agrid-warm'
+                  }`
+                }
               >
                 {link.label}
-              </a>
+              </NavLink>
             ))}
-            <div className="pt-4">
-              <a
-                href="#contact"
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  onDiscussFarm();
-                }}
-                className="w-full py-3 px-4 rounded-full text-xs font-sans font-medium text-white bg-agrid-forest hover:bg-agrid-deep text-center block"
-              >
-                Discuss Your Farm
-              </a>
-            </div>
           </nav>
+
+          <div className="pt-4 border-t border-agrid-border">
+            <button
+              onClick={() => {
+                setMobileMenuOpen(false);
+                navigate('/contact');
+              }}
+              className="btn-primary-green w-full py-3 rounded-full text-xs font-sans font-bold flex items-center justify-center gap-2"
+            >
+              <span>Discuss Your Farm</span>
+              <ArrowUpRight className="w-4 h-4 text-[#8BC34A]" />
+            </button>
+          </div>
         </div>
       )}
     </header>

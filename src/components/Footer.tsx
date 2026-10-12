@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { ArrowUp } from 'lucide-react';
 
 interface FooterProps {
@@ -25,7 +26,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPrivacy, onOpenTerms }) =>
           
           {/* Brand Column */}
           <div className="lg:col-span-5 space-y-4">
-            <div className="flex items-center gap-3">
+            <Link to="/" className="flex items-center gap-3">
               <img
                 src="/vilai-edge-icon.png"
                 alt="Vilai Edge Leaf Emblem"
@@ -39,25 +40,25 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPrivacy, onOpenTerms }) =>
                   Cultivating Sustainable Solutions
                 </span>
               </div>
-            </div>
+            </Link>
 
             <p className="font-sans text-xs text-white/70 max-w-sm leading-relaxed">
               Developing autonomous monitoring platforms for modern poultry farming. Feather Vision delivers continuous cage-aisle observation and verified environmental evidence to commercial growers.
             </p>
           </div>
 
-          {/* Quick Navigation Links */}
+          {/* Multi-Page Navigation Links (AryaServ Style) */}
           <div className="lg:col-span-3 space-y-3 font-sans text-xs">
             <span className="uppercase tracking-widest text-agrid-sage font-semibold block text-[11px]">
-              Navigation
+              Platform Pages
             </span>
             <ul className="space-y-2 text-white/70">
-              <li><a href="#about" className="hover:text-white transition-colors">About Vilai Edge</a></li>
-              <li><a href="#feather-vision" className="hover:text-white transition-colors">Feather Vision</a></li>
-              <li><a href="#how-it-works" className="hover:text-white transition-colors">How It Works</a></li>
-              <li><a href="#configurations" className="hover:text-white transition-colors">Configurations & Pricing</a></li>
-              <li><a href="#services" className="hover:text-white transition-colors">Services</a></li>
-              <li><a href="#contact" className="hover:text-white transition-colors">Contact</a></li>
+              <li><Link to="/" className="hover:text-white transition-colors">Home Overview</Link></li>
+              <li><Link to="/technology" className="hover:text-white transition-colors">Technology & Edge AI</Link></li>
+              <li><Link to="/configurations" className="hover:text-white transition-colors">Configurations & Pricing</Link></li>
+              <li><Link to="/services" className="hover:text-white transition-colors">Commercial Services</Link></li>
+              <li><Link to="/about" className="hover:text-white transition-colors">About Vilai Edge</Link></li>
+              <li><Link to="/contact" className="hover:text-white transition-colors">Inquiry & Contact</Link></li>
             </ul>
           </div>
 
@@ -67,10 +68,10 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPrivacy, onOpenTerms }) =>
               Deployment Outreach
             </span>
             <p className="text-white/70 leading-relaxed">
-              Targeting commercial layer belts and high-density poultry operations across India. Inquiries are handled directly through our verified deployment team.
+              Targeting commercial layer belts and high-density poultry operations across South India and pan-India poultry integrators.
             </p>
             <div className="pt-2 text-[11px] text-agrid-sage">
-              Vilai Edge Technical Division
+              Vilai Edge Technical Division • Coimbatore & Namakkal Poultry Belts
             </div>
           </div>
 
@@ -82,13 +83,13 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPrivacy, onOpenTerms }) =>
             <span>© {new Date().getFullYear()} Vilai Edge. All rights reserved.</span>
             <button
               onClick={onOpenPrivacy}
-              className="hover:text-white underline underline-offset-2 transition-colors"
+              className="hover:text-white underline underline-offset-2 transition-colors cursor-pointer"
             >
-              Privacy Information
+              Privacy Policy
             </button>
             <button
               onClick={onOpenTerms}
-              className="hover:text-white underline underline-offset-2 transition-colors"
+              className="hover:text-white underline underline-offset-2 transition-colors cursor-pointer"
             >
               Terms of Service
             </button>
@@ -96,10 +97,12 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPrivacy, onOpenTerms }) =>
 
           <button
             onClick={scrollToTop}
-            aria-label="Scroll to top of page"
-            className="w-8 h-8 rounded-full border border-white/20 hover:border-white text-white flex items-center justify-center transition-colors"
+            className="flex items-center gap-2 hover:text-white transition-colors group cursor-pointer"
           >
-            <ArrowUp className="w-3.5 h-3.5" />
+            <span>Back to top</span>
+            <div className="w-6 h-6 rounded-full border border-white/20 flex items-center justify-center group-hover:border-white transition-colors">
+              <ArrowUp className="w-3 h-3" />
+            </div>
           </button>
         </div>
 
