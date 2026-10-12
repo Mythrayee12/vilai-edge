@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, ArrowDown, ShieldCheck, Cpu, Activity, MapPin } from 'lucide-react';
+import { ArrowRight, ArrowDown, ShieldCheck, MapPin } from 'lucide-react';
 import { RoverShowcase } from './RoverShowcase';
 
 interface HeroProps {
@@ -9,32 +9,27 @@ interface HeroProps {
 
 export const Hero: React.FC<HeroProps> = ({ onExploreClick, onDiscussFarm }) => {
   return (
-    <section className="relative pt-32 pb-24 lg:pt-40 lg:pb-36 bg-[#F6FAF5] border-b-2 border-[#CFE6D4] overflow-hidden">
+    <section className="relative pt-32 pb-24 lg:pt-40 lg:pb-36 bg-[#EBF4EA] border-b-2 border-[#CFE6D4] overflow-hidden">
       
-      {/* 1. User-Uploaded Hen Watercolor Painting in the Background (Aesthetic Warmth & Organic Depth) */}
+      {/* 1. Single Uniform Full-Bleed Nature Background with Enhanced Vibrant Color */}
       <div 
-        className="absolute top-0 right-0 w-full lg:w-2/3 h-full pointer-events-none opacity-25 mix-blend-multiply bg-no-repeat bg-right-top z-0"
+        className="absolute inset-0 pointer-events-none z-0"
         style={{
-          backgroundImage: `url('/field-realities-poultry.jpg')`,
+          backgroundImage: `url('/image.png')`,
           backgroundSize: 'cover',
-          maskImage: 'radial-gradient(ellipse at 85% 35%, rgba(0,0,0,1) 30%, rgba(0,0,0,0) 80%)',
-          WebkitMaskImage: 'radial-gradient(ellipse at 85% 35%, rgba(0,0,0,1) 30%, rgba(0,0,0,0) 80%)',
+          backgroundPosition: 'center bottom',
+          opacity: 0.55,
+          filter: 'saturate(1.35) contrast(1.08)',
         }}
       ></div>
 
-      {/* 2. User-Uploaded Meadow Grass Background at the Bottom */}
+      {/* 2. Soft Gradient Overlay to Guarantee Crisp Typography Legibility */}
       <div 
-        className="absolute inset-x-0 bottom-0 h-[240px] sm:h-[320px] lg:h-[380px] pointer-events-none opacity-45 bg-bottom bg-repeat-x z-0"
-        style={{
-          backgroundImage: `url('/hero-grass-bg.png')`,
-          backgroundSize: 'contain',
-          maskImage: 'linear-gradient(to top, rgba(0,0,0,1) 20%, rgba(0,0,0,0.5) 60%, rgba(0,0,0,0) 100%)',
-          WebkitMaskImage: 'linear-gradient(to top, rgba(0,0,0,1) 20%, rgba(0,0,0,0.5) 60%, rgba(0,0,0,0) 100%)',
-        }}
+        className="absolute inset-0 pointer-events-none z-0 bg-gradient-to-r from-[#F6FAF5]/90 via-[#F6FAF5]/70 to-[#F6FAF5]/40"
       ></div>
 
       {/* 3. Subtle Technical Agro Grid */}
-      <div className="absolute inset-0 opacity-[0.04] pointer-events-none bg-[radial-gradient(#103D20_1px,transparent_1px)] [background-size:24px_24px]"></div>
+      <div className="absolute inset-0 opacity-[0.03] pointer-events-none bg-[radial-gradient(#103D20_1px,transparent_1px)] [background-size:24px_24px] z-0"></div>
 
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 relative z-10">
         
@@ -59,34 +54,32 @@ export const Hero: React.FC<HeroProps> = ({ onExploreClick, onDiscussFarm }) => 
           {/* Left Column: Expressive Headline & Narrative */}
           <div className="lg:col-span-6 space-y-8 text-left">
             
-            {/* Expressive Editorial Headline */}
-            <h1 className="font-serif text-5xl sm:text-6xl lg:text-7xl font-normal text-[#103D20] tracking-tight leading-[1.08]">
-              A closer look <br />
-              <span className="italic font-normal text-[#2E8B32] underline decoration-[#4CAF50]/60 decoration-4 underline-offset-8">
-                at every aisle.
-              </span>
-            </h1>
+            <div className="space-y-4">
+              <h1 className="font-serif text-5xl sm:text-6xl lg:text-7xl font-normal text-[#103D20] tracking-tight leading-[1.08]">
+                A closer look <br className="hidden sm:inline" />
+                <span className="italic font-serif text-[#2E8B32] underline decoration-[#8BC34A]/60 underline-offset-8">
+                  at every aisle.
+                </span>
+              </h1>
 
-            {/* Concise Verified Product Description */}
-            <p className="font-sans text-lg sm:text-xl text-[#172B1E] max-w-xl font-normal leading-relaxed bg-white/80 backdrop-blur-xs p-4 rounded-2xl border border-[#CFE6D4]/80 shadow-subtle">
-              Meet <strong className="text-[#103D20] font-semibold">Feather Vision</strong>: an AI-powered autonomous poultry monitoring rover engineered to patrol shed aisles, capture visual information, observe environmental conditions, and deliver location-aware alerts for suspected risks.
-            </p>
+              <div className="p-6 rounded-2xl bg-white/90 backdrop-blur-md border-2 border-[#CFE6D4] shadow-subtle">
+                <p className="font-sans text-base sm:text-lg text-[#26342B] leading-relaxed">
+                  Meet <strong className="text-[#103D20] font-semibold">Feather Vision</strong>: an AI-powered autonomous poultry monitoring rover engineered to patrol shed aisles, capture visual information, observe environmental conditions, and deliver location-aware alerts for suspected risks.
+                </p>
+              </div>
+            </div>
 
-            {/* Vibrant Feature Pills with Defined Borders */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1 text-xs font-sans">
-              <div className="flex items-center gap-2 bg-white px-3.5 py-2.5 rounded-xl border-2 border-[#CFE6D4] shadow-subtle hover:border-[#2E8B32] transition-colors">
-                <div className="p-1 rounded-lg bg-[#E8F5E9] text-[#2E8B32]">
-                  <Cpu className="w-4 h-4" />
-                </div>
+            {/* 3 Real-time Capability Pills */}
+            <div className="grid grid-cols-3 gap-3 text-xs font-sans">
+              <div className="p-3 rounded-xl bg-white/95 backdrop-blur-xs border border-[#CFE6D4] shadow-subtle flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-[#2E8B32]"></span>
                 <span className="font-semibold text-[#103D20]">Offline Edge AI</span>
               </div>
-              <div className="flex items-center gap-2 bg-white px-3.5 py-2.5 rounded-xl border-2 border-[#CFE6D4] shadow-subtle hover:border-[#2E8B32] transition-colors">
-                <div className="p-1 rounded-lg bg-[#E8F5E9] text-[#2E8B32]">
-                  <Activity className="w-4 h-4" />
-                </div>
+              <div className="p-3 rounded-xl bg-white/95 backdrop-blur-xs border border-[#CFE6D4] shadow-subtle flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-[#2E8B32]"></span>
                 <span className="font-semibold text-[#103D20]">Temp & Humidity</span>
               </div>
-              <div className="flex items-center gap-2 bg-white px-3.5 py-2.5 rounded-xl border-2 border-[#CFE6D4] shadow-subtle hover:border-[#2E8B32] transition-colors">
+              <div className="p-3 rounded-xl bg-white/95 backdrop-blur-xs border border-[#CFE6D4] shadow-subtle flex items-center gap-2">
                 <div className="p-1 rounded-lg bg-[#E8F5E9] text-[#2E8B32]">
                   <MapPin className="w-4 h-4" />
                 </div>
@@ -115,7 +108,7 @@ export const Hero: React.FC<HeroProps> = ({ onExploreClick, onDiscussFarm }) => 
             </div>
 
             {/* Grounded Poultry Screening Note */}
-            <div className="p-3 bg-white/90 backdrop-blur-xs rounded-xl border border-[#CFE6D4] text-xs font-sans text-[#556B5A] flex items-center gap-2">
+            <div className="p-3 bg-white/95 backdrop-blur-xs rounded-xl border border-[#CFE6D4] text-xs font-sans text-[#556B5A] flex items-center gap-2 shadow-sm">
               <ShieldCheck className="w-4 h-4 text-[#2E8B32] shrink-0" />
               <span>Assisted screening & risk-awareness robotics designed for commercial poultry sheds.</span>
             </div>
