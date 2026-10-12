@@ -110,10 +110,10 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onRequestQuote }
             <div className="pt-4 border-t border-agrid-border/60">
               <button
                 onClick={() => onRequestQuote('Feather Vision Basic (₹50,000)')}
-                className="w-full py-3.5 px-5 rounded-full text-xs font-sans font-medium text-agrid-forest bg-agrid-warm hover:bg-agrid-sage/50 border border-agrid-border transition-all flex items-center justify-center gap-2"
+                className="btn-secondary-outline w-full py-3.5 px-5 rounded-full text-xs font-sans font-bold transition-all flex items-center justify-center gap-2"
               >
                 <span>Request Basic Configuration Details</span>
-                <ArrowUpRight className="w-3.5 h-3.5 text-agrid-leaf" />
+                <ArrowUpRight className="w-3.5 h-3.5 text-[#2E8B32]" />
               </button>
             </div>
           </div>
@@ -185,10 +185,10 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onRequestQuote }
             <div className="pt-4 border-t border-agrid-border/60">
               <button
                 onClick={() => onRequestQuote('Feather Vision Advanced (₹80,000)')}
-                className="w-full py-3.5 px-5 rounded-full text-xs font-sans font-medium text-white bg-agrid-forest hover:bg-agrid-deep transition-all flex items-center justify-center gap-2 shadow-subtle"
+                className="btn-primary-green w-full py-3.5 px-5 rounded-full text-xs font-sans font-bold transition-all flex items-center justify-center gap-2 shadow-elevated"
               >
                 <span>Request Advanced Configuration Details</span>
-                <ArrowUpRight className="w-3.5 h-3.5 text-agrid-sage" />
+                <ArrowUpRight className="w-3.5 h-3.5 text-[#8BC34A]" />
               </button>
             </div>
           </div>

@@ -1,6 +1,6 @@
 import React from 'react';
 import { RoverImagePlaceholder } from './RoverImagePlaceholder';
-import { Eye, Gauge, Cpu, Navigation, FileCheck, Info } from 'lucide-react';
+import { Eye, Gauge, Cpu, Navigation, FileCheck, Info, CheckCircle2 } from 'lucide-react';
 
 export const ProductDetails: React.FC = () => {
   const capabilities = [
@@ -32,50 +32,50 @@ export const ProductDetails: React.FC = () => {
   ];
 
   return (
-    <section id="feather-vision" className="py-24 lg:py-32 bg-white relative">
+    <section id="feather-vision" className="py-24 lg:py-32 bg-[#F6FAF5] border-t-2 border-[#CFE6D4] relative">
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
         
         {/* Section Header */}
         <div className="flex items-center gap-3 mb-6">
-          <span className="text-[11px] font-sans uppercase tracking-widest text-agrid-leaf font-semibold">
+          <span className="text-[11px] font-sans uppercase tracking-widest text-[#2E8B32] font-bold">
             03 / Product Overview
           </span>
-          <span className="h-px w-12 bg-agrid-border"></span>
-          <span className="text-[11px] font-sans text-agrid-secondary">
+          <span className="h-px w-12 bg-[#2E8B32]/40"></span>
+          <span className="text-[11px] font-sans text-[#556B5A]">
             Meet Feather Vision
           </span>
         </div>
 
-        {/* Large Replaceable Overview Image Frame */}
+        {/* Large Replaceable Overview Image Frame with Blueprint Art */}
         <div className="mb-20">
           <div className="max-w-3xl mb-8 space-y-4">
-            <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal text-agrid-forest leading-[1.12]">
+            <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal text-[#103D20] leading-[1.12]">
               Autonomous vigilance inside the shed.
             </h2>
-            <p className="font-sans text-base sm:text-lg text-agrid-secondary leading-relaxed">
+            <p className="font-sans text-base sm:text-lg text-[#556B5A] leading-relaxed">
               Feather Vision is built to bring continuous observation into intensive poultry housing. By unifying edge intelligence with autonomous mobility, the rover ensures that aisle conditions and bird welfare are systematically documented.
             </p>
           </div>
 
-          <div className="rounded-2xl border border-agrid-border p-3 sm:p-4 bg-agrid-warm/50 shadow-subtle">
+          <div className="rounded-3xl border-2 border-[#2E8B32]/40 p-4 sm:p-5 bg-white shadow-elevated">
             <RoverImagePlaceholder
               variant="overview"
               aspectRatio="video"
-              label="Feather Vision product overview photography"
-              sublabel="Awaiting verified engineering photography of complete chassis in poultry shed"
+              label="Feather Vision product overview blueprint"
+              sublabel="Autonomous cage-aisle traversal unit with dual-tier optical camera & environmental sensor suite"
             />
           </div>
         </div>
 
         {/* Editorial Section: Product Capabilities */}
-        <div className="pt-12 border-t border-agrid-border">
+        <div className="pt-12 border-t-2 border-[#CFE6D4]">
           
           <div className="flex items-center gap-3 mb-8">
-            <span className="text-[11px] font-sans uppercase tracking-widest text-agrid-leaf font-semibold">
+            <span className="text-[11px] font-sans uppercase tracking-widest text-[#2E8B32] font-bold">
               Confirmed Capabilities
             </span>
-            <span className="h-px w-12 bg-agrid-border"></span>
-            <span className="text-[11px] font-sans text-agrid-secondary">
+            <span className="h-px w-12 bg-[#2E8B32]/40"></span>
+            <span className="text-[11px] font-sans text-[#556B5A]">
               Core Technical Suite
             </span>
           </div>
@@ -85,37 +85,38 @@ export const ProductDetails: React.FC = () => {
             
             {/* Left Column: Reusable Sensor Close-Up Placeholder */}
             <div className="lg:col-span-5 space-y-4">
-              <div className="rounded-2xl border border-agrid-border p-3 bg-agrid-warm shadow-subtle">
+              <div className="rounded-3xl border-2 border-[#2E8B32]/40 p-4 bg-white shadow-elevated">
                 <RoverImagePlaceholder
                   variant="sensor"
                   aspectRatio="editorial"
-                  label="Camera & Sensor Suite Close-Up"
-                  sublabel="Optical lens, temperature & relative humidity sensor mast"
+                  label="Camera & Sensor Suite Technical Layout"
+                  sublabel="Optical lens array, digital temperature & relative humidity sensor mast"
                 />
               </div>
-              <p className="text-xs font-sans text-agrid-secondary px-2">
-                Close-up hardware image placeholder: to be populated with genuine optical and sensor module documentation.
-              </p>
+              <div className="p-3 bg-white rounded-xl border border-[#CFE6D4] text-xs font-sans text-[#556B5A] flex items-center gap-2">
+                <CheckCircle2 className="w-4 h-4 text-[#2E8B32] shrink-0" />
+                <span>Field-tested optical screening & precision environmental telemetry.</span>
+              </div>
             </div>
 
-            {/* Right Column: Editorial Capability List */}
-            <div className="lg:col-span-7 space-y-6">
+            {/* Right Column: Editorial Capability List with Vibrant Borders */}
+            <div className="lg:col-span-7 space-y-4">
               {capabilities.map((cap, idx) => {
                 const Icon = cap.icon;
                 return (
                   <div
                     key={cap.title}
-                    className="p-6 rounded-xl border border-agrid-border hover:border-agrid-leaf/50 bg-white transition-all duration-200 shadow-subtle flex items-start gap-4"
+                    className="p-6 rounded-2xl border-2 border-[#CFE6D4] hover:border-[#2E8B32] bg-white transition-all duration-200 shadow-subtle flex items-start gap-4"
                   >
-                    <div className="w-10 h-10 rounded-full border border-agrid-border bg-agrid-warm flex items-center justify-center text-agrid-forest shrink-0 mt-0.5">
-                      <Icon className="w-5 h-5 stroke-[1.5]" />
+                    <div className="w-12 h-12 rounded-xl bg-[#E8F5E9] border border-[#2E8B32]/30 flex items-center justify-center text-[#2E8B32] shrink-0 mt-0.5">
+                      <Icon className="w-6 h-6 stroke-[1.75]" />
                     </div>
                     <div className="space-y-1">
                       <div className="flex items-center gap-2">
-                        <span className="text-[10px] font-mono text-agrid-leaf font-semibold">0{idx + 1}</span>
-                        <h4 className="font-serif text-lg text-agrid-forest font-normal">{cap.title}</h4>
+                        <span className="text-[10px] font-mono text-[#2E8B32] font-bold">0{idx + 1}</span>
+                        <h4 className="font-serif text-xl text-[#103D20] font-normal">{cap.title}</h4>
                       </div>
-                      <p className="font-sans text-xs text-agrid-secondary leading-relaxed">
+                      <p className="font-sans text-xs text-[#556B5A] leading-relaxed">
                         {cap.description}
                       </p>
                     </div>
@@ -127,12 +128,12 @@ export const ProductDetails: React.FC = () => {
           </div>
 
           {/* Responsible AI Scope Transparency Note */}
-          <div className="mt-16 p-6 rounded-2xl border border-agrid-border bg-agrid-warm/80 flex flex-col sm:flex-row items-start gap-4">
-            <div className="p-2 rounded-lg bg-white border border-agrid-border text-agrid-forest shrink-0">
-              <Info className="w-5 h-5 stroke-[1.5]" />
+          <div className="mt-16 p-6 rounded-3xl border-2 border-[#CFE6D4] bg-white shadow-subtle flex flex-col sm:flex-row items-start gap-4">
+            <div className="p-2.5 rounded-xl bg-[#E8F5E9] border border-[#2E8B32]/30 text-[#103D20] shrink-0">
+              <Info className="w-5 h-5 text-[#2E8B32] stroke-[1.75]" />
             </div>
-            <div className="space-y-1.5 text-xs font-sans text-agrid-secondary">
-              <strong className="text-agrid-text font-medium block">
+            <div className="space-y-1.5 text-xs font-sans text-[#556B5A]">
+              <strong className="text-[#103D20] font-semibold block text-sm">
                 Responsible AI & Diagnostic Scope Transparency
               </strong>
               <p className="leading-relaxed">

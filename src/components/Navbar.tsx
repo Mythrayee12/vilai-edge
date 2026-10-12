@@ -73,10 +73,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onDiscussFarm }) => {
             <a
               href="#contact"
               onClick={onDiscussFarm}
-              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full text-xs font-sans font-semibold text-white bg-agrid-forest hover:bg-agrid-leaf border border-agrid-border-strong transition-all duration-200 shadow-subtle group"
+              className="btn-primary-green inline-flex items-center gap-1.5 px-6 py-2.5 rounded-full text-xs font-sans font-bold shadow-subtle group"
             >
               <span>Discuss Your Farm</span>
-              <ArrowUpRight className="w-3.5 h-3.5 text-agrid-sage transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              <ArrowUpRight className="w-3.5 h-3.5 text-[#8BC34A] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </a>
           </div>
 

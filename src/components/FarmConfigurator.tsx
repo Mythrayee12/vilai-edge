@@ -155,10 +155,10 @@ export const FarmConfigurator: React.FC<FarmConfiguratorProps> = ({ onDiscussReq
             </div>
             <button
               type="submit"
-              className="w-full sm:w-auto px-7 py-3 rounded-full text-xs font-sans font-medium text-white bg-agrid-forest hover:bg-agrid-deep transition-all flex items-center justify-center gap-2 shadow-subtle shrink-0"
+              className="btn-primary-green w-full sm:w-auto px-8 py-3.5 rounded-full text-xs font-sans font-bold transition-all flex items-center justify-center gap-2 shadow-elevated shrink-0"
             >
               <span>Discuss Your Farm Requirements</span>
-              <ArrowRight className="w-4 h-4 text-agrid-sage" />
+              <ArrowRight className="w-4 h-4 text-[#8BC34A]" />
             </button>
           </div>
 

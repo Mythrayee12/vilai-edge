@@ -5,35 +5,62 @@
 @layer base {
   html {
     font-family: 'DM Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    color: #26342B;
+    color: #172B1E;
     background-color: #FFFFFF;
     scroll-behavior: smooth;
   }
 
   body {
     background-color: #FFFFFF;
-    color: #26342B;
+    color: #172B1E;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   h1, h2, h3, h4, h5, h6 {
     font-family: 'DM Serif Display', Lora, Georgia, serif;
-    color: #17452B;
+    color: #103D20;
     letter-spacing: -0.015em;
   }
 }
 
-@layer utilities {
-  .bg-warm-canvas {
-    background-color: #F8F7F1;
-  }
+/* Bulletproof Button & Card Styles */
+.btn-primary-green {
+  background-color: #103D20 !important;
+  color: #FFFFFF !important;
+  border: 1px solid #2E8B32 !important;
+  transition: all 0.2s ease-in-out;
+}
+.btn-primary-green:hover {
+  background-color: #2E8B32 !important;
+  color: #FFFFFF !important;
+  border-color: #4CAF50 !important;
+  box-shadow: 0 4px 14px rgba(46, 139, 50, 0.35);
+}
 
-  .border-agrid {
-    border-color: #DCE5D9;
-  }
+.btn-secondary-outline {
+  background-color: #FFFFFF !important;
+  color: #103D20 !important;
+  border: 2px solid #2E8B32 !important;
+  transition: all 0.2s ease-in-out;
+}
+.btn-secondary-outline:hover {
+  background-color: #E8F5E9 !important;
+  border-color: #103D20 !important;
+}
 
-  .text-balance-custom {
-    text-wrap: balance;
-  }
+.card-vibrant-border {
+  border: 2px solid #CFE6D4;
+  transition: all 0.25s ease-in-out;
+}
+.card-vibrant-border:hover {
+  border-color: #2E8B32;
+  box-shadow: 0 8px 24px -4px rgba(16, 61, 32, 0.12);
+}
+
+.bg-pattern-organic {
+  background-color: #F8FAF7;
+  background-image: radial-gradient(#2E8B32 0.75px, transparent 0.75px);
+  background-size: 20px 20px;
+  background-opacity: 0.05;
 }

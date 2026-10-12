@@ -305,10 +305,10 @@ export const ContactForm: React.FC<ContactFormProps> = ({ initialConfig, onOpenP
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="px-6 py-3 rounded-full text-xs font-sans font-medium text-white bg-agrid-forest hover:bg-agrid-deep transition-all flex items-center gap-2 shadow-subtle disabled:opacity-50"
+                    className="btn-primary-green px-8 py-3.5 rounded-full text-xs font-sans font-bold transition-all flex items-center gap-2 shadow-elevated disabled:opacity-50"
                   >
                     <span>{isSubmitting ? 'Recording...' : 'Send Farm Inquiry'}</span>
-                    <Send className="w-3.5 h-3.5 text-agrid-sage" />
+                    <Send className="w-3.5 h-3.5 text-[#8BC34A]" />
                   </button>
                 </div>
 
