@@ -1,7 +1,6 @@
 import React from 'react';
 import { ArrowUpRight, Check, Minus } from 'lucide-react';
 import { SPEC_COMPARISON } from '../data/siteData';
-import { RoverImagePlaceholder } from './RoverImagePlaceholder';
 
 interface PricingSectionProps {
   onRequestQuote: (tier: string) => void;
@@ -74,15 +73,6 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onRequestQuote }
                   * Excludes applicable taxes & optional telemetry subscription.
                 </div>
               </div>
-
-              {/* Configuration Image Placeholder */}
-              <RoverImagePlaceholder
-                variant="config"
-                aspectRatio="editorial"
-                actualSrc="/feather-vision-rover-front.jpg"
-                label="Feather Vision Basic Configuration"
-                sublabel="Autonomous rover with forward camera and core sensing"
-              />
 
               {/* Basic Feature Inclusions (Show Less / Baseline Scope) */}
               <div className="space-y-3 text-xs font-sans text-[#172B1E] pt-2">
@@ -161,15 +151,6 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onRequestQuote }
                   * Excludes applicable taxes & optional telemetry subscription.
                 </div>
               </div>
-
-              {/* Configuration Image Placeholder */}
-              <RoverImagePlaceholder
-                variant="config"
-                aspectRatio="editorial"
-                actualSrc="/feather-vision-rover-isolated.jpg"
-                label="Feather Vision Advanced Configuration"
-                sublabel="High-density multi-tier camera mast specification"
-              />
 
               {/* Advanced Feature Inclusions (Show More / Full Capability Scope) */}
               <div className="space-y-3 text-xs font-sans text-[#172B1E] pt-2">

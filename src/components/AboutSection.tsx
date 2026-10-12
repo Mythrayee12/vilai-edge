@@ -71,46 +71,17 @@ export const AboutSection: React.FC = () => {
           <div className="lg:col-span-5 space-y-4">
             
             <div className="relative rounded-3xl overflow-hidden border-2 border-agrid-border-strong bg-white p-3 shadow-elevated">
-              {/* Authentic Poultry Environment Imagery */}
-              <div className="aspect-[4/3] rounded-xl overflow-hidden relative bg-agrid-deep">
-                {/* SVG Farm Architectural Art / Shed Atmosphere */}
-                <svg viewBox="0 0 500 380" className="w-full h-full object-cover" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  {/* Layer shed ambient gradient */}
-                  <rect width="500" height="380" fill="#17452B" />
-                  <rect width="500" height="380" fill="url(#shedGrad)" opacity="0.6" />
-                  
-                  {/* Architectural perspective of cage aisle */}
-                  <path d="M0 380 L180 160 L320 160 L500 380 Z" fill="#0D3523" />
-                  <line x1="250" y1="160" x2="250" y2="380" stroke="#438B4C" strokeWidth="1" strokeDasharray="4 4" opacity="0.5" />
-                  
-                  {/* Battery cage rows lines */}
-                  <line x1="180" y1="160" x2="0" y2="280" stroke="#DCE5D9" strokeWidth="1" opacity="0.25" />
-                  <line x1="180" y1="180" x2="0" y2="320" stroke="#DCE5D9" strokeWidth="1" opacity="0.25" />
-                  <line x1="320" y1="160" x2="500" y2="280" stroke="#DCE5D9" strokeWidth="1" opacity="0.25" />
-                  <line x1="320" y1="180" x2="500" y2="320" stroke="#DCE5D9" strokeWidth="1" opacity="0.25" />
-                  
-                  {/* Soft ambient lighting cone */}
-                  <circle cx="250" cy="160" r="120" fill="#E8EFE4" opacity="0.1" />
+              {/* Authentic Poultry Environment & Rover Hardware Imagery */}
+              <div className="aspect-[4/3] rounded-2xl overflow-hidden relative bg-[#0D3523] border border-agrid-border">
+                <img
+                  src="/rover-full-profile.png"
+                  alt="Feather Vision autonomous rover designed for poultry cage aisles"
+                  className="w-full h-full object-cover object-center"
+                />
 
-                  {/* Text overlay in visual */}
-                  <text x="30" y="50" fill="#E8EFE4" fontFamily="DM Sans" fontSize="12" letterSpacing="1.5" opacity="0.8">
-                    POULTRY SHED PERSPECTIVE
-                  </text>
-                  <text x="30" y="70" fill="#FFFFFF" fontFamily="DM Serif Display" fontSize="18">
-                    Multi-Tier Battery Cage Aisles
-                  </text>
-                  
-                  <defs>
-                    <linearGradient id="shedGrad" x1="0" y1="0" x2="500" y2="380" gradientUnits="userSpaceOnUse">
-                      <stop stopColor="#438B4C" />
-                      <stop offset="1" stopColor="#0D3523" />
-                    </linearGradient>
-                  </defs>
-                </svg>
-
-                <div className="absolute bottom-3 left-3 right-3 p-3 rounded-lg bg-white/95 backdrop-blur-xs border border-agrid-border/80 flex items-center justify-between text-[11px] font-sans">
-                  <span className="text-agrid-forest font-medium">Aisle Traversal Environment</span>
-                  <span className="text-agrid-secondary font-mono">0.8m – 1.2m Width</span>
+                <div className="absolute bottom-3 left-3 right-3 p-3 rounded-xl bg-white/95 backdrop-blur-md border border-agrid-border/80 flex items-center justify-between text-[11px] font-sans shadow-subtle">
+                  <span className="text-agrid-forest font-semibold">Feather Vision Aisle Robotics</span>
+                  <span className="text-agrid-secondary font-mono font-medium">Field-Tested Platform</span>
                 </div>
               </div>
             </div>

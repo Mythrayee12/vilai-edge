@@ -35,11 +35,14 @@ export const TechnologyPage: React.FC<TechnologyPageProps> = ({ onDiscussFarm })
             </div>
           </ScrollReveal>
 
-          {/* Interactive Rover Telemetry Showcase in Hero */}
+          {/* Interactive Rover Telemetry Video Showcase in Hero */}
           <div className="mt-12">
             <ScrollReveal direction="up" delay={150}>
               <div className="rounded-3xl border-2 border-[#2E8B32] bg-white p-6 sm:p-8 shadow-elevated">
-                <RoverShowcase />
+                <RoverShowcase 
+                  videoSrc="/rover-patrol-demo.mp4" 
+                  actualSrc="/feather-vision-rover-isolated.jpg" 
+                />
               </div>
             </ScrollReveal>
           </div>
