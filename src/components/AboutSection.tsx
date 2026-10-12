@@ -67,31 +67,22 @@ export const AboutSection: React.FC = () => {
             </div>
           </div>
 
-          {/* Right Column: Editorial Visual Framing (Authentic Poultry Environment) */}
-          <div className="lg:col-span-5 space-y-4">
-            
-            <div className="relative rounded-3xl overflow-hidden border-2 border-agrid-border-strong bg-white p-3 shadow-elevated">
-              {/* Authentic Poultry Environment & Rover Hardware Imagery */}
-              <div className="aspect-[4/3] rounded-2xl overflow-hidden relative bg-[#0D3523] border border-agrid-border">
+          {/* Right Column: Editorial Visual Framing */}
+          <div className="lg:col-span-5 space-y-3">
+            <div className="rounded-2xl border border-agrid-border bg-white p-2.5 shadow-elevated">
+              <div className="aspect-[4/3] rounded-xl overflow-hidden bg-[#0A1A0E] flex items-center justify-center">
                 <img
                   src="/rover-full-profile.png"
                   alt="Feather Vision autonomous rover designed for poultry cage aisles"
-                  className="w-full h-full object-cover object-center"
+                  className="w-full h-full object-contain object-center"
                 />
-
-                <div className="absolute bottom-3 left-3 right-3 p-3 rounded-xl bg-white/95 backdrop-blur-md border border-agrid-border/80 flex items-center justify-between text-[11px] font-sans shadow-subtle">
-                  <span className="text-agrid-forest font-semibold">Feather Vision Aisle Robotics</span>
-                  <span className="text-agrid-secondary font-mono font-medium">Field-Tested Platform</span>
-                </div>
               </div>
             </div>
 
-            {/* Editorial Caption */}
             <div className="px-2 text-xs font-sans text-agrid-secondary leading-normal flex items-start justify-between">
-              <span>Commercial layer environment in South India & nationwide poultry belts.</span>
-              <span className="text-agrid-leaf font-medium ml-4 shrink-0">Field Verified</span>
+              <span>Feather Vision aisle robotics engineered for commercial layer sheds.</span>
+              <span className="text-agrid-leaf font-medium ml-4 shrink-0 font-mono text-[11px]">Field Tested</span>
             </div>
-
           </div>
 
         </div>

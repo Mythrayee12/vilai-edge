@@ -58,6 +58,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPrivacy, onOpenTerms }) =>
               <li><Link to="/configurations" className="hover:text-white transition-colors">Configurations & Pricing</Link></li>
               <li><Link to="/services" className="hover:text-white transition-colors">Commercial Services</Link></li>
               <li><Link to="/about" className="hover:text-white transition-colors">About Vilai Edge</Link></li>
+              <li><Link to="/faq" className="hover:text-white transition-colors">FAQ & Support</Link></li>
               <li><Link to="/contact" className="hover:text-white transition-colors">Inquiry & Contact</Link></li>
             </ul>
           </div>

@@ -8,6 +8,7 @@ import { TechnologyPage } from './pages/TechnologyPage';
 import { ConfigurationsPage } from './pages/ConfigurationsPage';
 import { ServicesPage } from './pages/ServicesPage';
 import { AboutPage } from './pages/AboutPage';
+import { FaqPage } from './pages/FaqPage';
 import { ContactPage } from './pages/ContactPage';
 
 const AppContent: React.FC = () => {
@@ -97,6 +98,7 @@ const AppContent: React.FC = () => {
             element={<ServicesPage onDiscussFarm={() => handleDiscussFarm('Services Review')} />}
           />
           <Route path="/about" element={<AboutPage />} />
+          <Route path="/faq" element={<FaqPage />} />
           <Route
             path="/contact"
             element={

@@ -30,31 +30,23 @@ export const ProblemsSolved: React.FC = () => {
         {/* Feature Grid: Beautiful Poultry Watercolor Art + Field Reality Narrative */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center mb-16">
           
-          {/* User's Uploaded 2nd Image: Hen & Chick Art in Crisp Border Frame */}
-          <div className="lg:col-span-5 relative">
-            <div className="rounded-3xl border-2 border-agrid-border-strong bg-white p-3 shadow-elevated overflow-hidden group">
-              <div className="relative aspect-[4/3] rounded-2xl overflow-hidden border border-agrid-border">
+          {/* Rover In-Aisle Inspection Hardware Imagery */}
+          <div className="lg:col-span-5 relative space-y-3">
+            <div className="rounded-2xl border border-agrid-border bg-white p-2.5 shadow-elevated">
+              <div className="relative aspect-[4/3] rounded-xl overflow-hidden bg-[#0A1A0E] flex items-center justify-center">
                 <img
-                  src="/field-realities-poultry.jpg"
-                  alt="Poultry flock welfare - hen and chick watercolor artwork"
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-102"
+                  src="/inspection-field-rover.png"
+                  alt="Feather Vision rover in poultry shed aisle with on-device field connection terminal"
+                  className="w-full h-full object-contain object-center"
                 />
-                
-                {/* Floating Aesthetic Tag */}
-                <div className="absolute bottom-3 left-3 right-3 p-3 rounded-xl bg-white/95 backdrop-blur-md border border-agrid-border shadow-subtle flex items-center justify-between text-xs font-sans">
-                  <div className="flex items-center gap-2">
-                    <span className="w-2.5 h-2.5 rounded-full bg-agrid-leaf"></span>
-                    <span className="font-semibold text-agrid-forest">Flock Welfare Oversight</span>
-                  </div>
-                  <span className="text-[11px] font-mono text-agrid-secondary font-medium">Daily Screening</span>
-                </div>
               </div>
             </div>
 
-            {/* Editorial Caption under the art */}
-            <p className="text-xs font-sans text-agrid-secondary mt-3 px-2 italic">
-              Commercial layer operations require early observation of lethargy, panting, and water-deprivation symptoms before health issues spread.
-            </p>
+            {/* Editorial Caption under the image */}
+            <div className="px-2 text-xs font-sans text-agrid-secondary leading-normal flex items-start justify-between">
+              <span>Feather Vision autonomous chassis and field diagnostic interface.</span>
+              <span className="text-agrid-leaf font-medium ml-4 shrink-0 font-mono text-[11px]">Field Hardware</span>
+            </div>
           </div>
 
           {/* Right Column: 3 Core Challenges with Crisp Green Borders */}

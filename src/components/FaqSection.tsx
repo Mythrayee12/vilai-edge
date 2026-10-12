@@ -6,28 +6,11 @@ export const FaqSection: React.FC = () => {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section id="faq" className="py-24 lg:py-32 bg-[#F6FAF5] border-t-2 border-[#CFE6D4] relative">
-      <div className="max-w-4xl mx-auto px-6 sm:px-8">
-        
-        {/* Section Header */}
-        <div className="flex items-center gap-3 mb-6">
-          <span className="text-[11px] font-sans uppercase tracking-widest text-[#2E8B32] font-bold">
-            08 / Knowledge Base
-          </span>
-          <span className="h-px w-12 bg-[#2E8B32]/40"></span>
-          <span className="text-[11px] font-sans text-[#556B5A]">
-            Frequently Asked Questions
-          </span>
-        </div>
-
-        <div className="mb-14 space-y-4">
-          <h2 className="font-serif text-4xl sm:text-5xl font-normal text-[#103D20] leading-[1.14]">
-            Frequently asked questions.
-          </h2>
-          <p className="font-sans text-base sm:text-lg text-[#556B5A] leading-relaxed">
-            Essential facts on autonomous mechanics, offline edge AI, sensor telemetry, and commercial farm deployment.
-          </p>
-        </div>
+    <section id="faq" className="py-8 bg-transparent relative">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6">
+        <p className="font-sans text-base sm:text-lg text-[#556B5A] leading-relaxed mb-8">
+          Essential facts on autonomous mechanics, offline edge AI, sensor telemetry, and commercial farm deployment.
+        </p>
 
         {/* Structured Individual FAQ Cards / Background Boxes */}
         <div className="space-y-4">
@@ -49,16 +32,7 @@ export const FaqSection: React.FC = () => {
                   className="w-full text-left p-6 sm:p-7 flex items-start sm:items-center justify-between gap-4 focus:outline-none group cursor-pointer"
                   aria-expanded={isOpen}
                 >
-                  <div className="flex items-center gap-3.5 pr-2">
-                    <span
-                      className={`w-7 h-7 rounded-lg flex items-center justify-center text-xs font-mono font-bold shrink-0 transition-colors ${
-                        isOpen
-                          ? 'bg-[#103D20] text-white'
-                          : 'bg-[#E8F5E9] text-[#2E8B32] group-hover:bg-[#2E8B32] group-hover:text-white'
-                      }`}
-                    >
-                      {String(index + 1).padStart(2, '0')}
-                    </span>
+                  <div className="flex items-center gap-3 pr-2">
                     <span
                       className={`font-serif text-lg sm:text-xl font-normal transition-colors ${
                         isOpen ? 'text-[#103D20] font-medium' : 'text-[#172B1E] group-hover:text-[#2E8B32]'

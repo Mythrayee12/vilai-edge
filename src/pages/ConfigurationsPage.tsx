@@ -49,19 +49,16 @@ export const ConfigurationsPage: React.FC<ConfigurationsPageProps> = ({
             
             {/* Card 1: Full Profile Mast */}
             <ScrollReveal direction="up" delay={100}>
-              <div className="bg-white rounded-3xl border-2 border-[#CFE6D4] hover:border-[#2E8B32] p-4 shadow-subtle hover:shadow-elevated transition-all flex flex-col justify-between group">
-                <div className="aspect-[3/4] rounded-2xl overflow-hidden bg-neutral-900 border border-[#CFE6D4] relative">
+              <div className="bg-white rounded-2xl border border-[#CFE6D4] hover:border-[#2E8B32] p-3.5 shadow-subtle hover:shadow-elevated transition-all flex flex-col justify-between group">
+                <div className="aspect-[4/3] rounded-xl overflow-hidden bg-[#0A1A0E] border border-[#CFE6D4]/50 flex items-center justify-center">
                   <img
                     src="/rover-full-profile.png"
                     alt="Feather Vision Rover Profile with Mast"
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-102"
+                    className="w-full h-full object-contain object-center"
                   />
-                  <div className="absolute top-3 left-3 bg-black/75 backdrop-blur-md px-3 py-1 rounded-full text-[10px] font-mono text-emerald-300 font-semibold border border-white/20">
-                    FULL PROFILE • VERTICAL MAST
-                  </div>
                 </div>
 
-                <div className="pt-4 px-2 space-y-1">
+                <div className="pt-3 px-1 space-y-1">
                   <h3 className="font-serif text-lg text-[#103D20]">Vertical Optical Mast</h3>
                   <p className="font-sans text-xs text-[#556B5A]">
                     Adjustable dual-camera mount engineered to sweep bird battery rows from bottom tier to Tier 4.
@@ -72,20 +69,17 @@ export const ConfigurationsPage: React.FC<ConfigurationsPageProps> = ({
 
             {/* Card 2: Edge Terminal Close-up */}
             <ScrollReveal direction="up" delay={150}>
-              <div className="bg-white rounded-3xl border-2 border-[#CFE6D4] hover:border-[#2E8B32] p-4 shadow-subtle hover:shadow-elevated transition-all flex flex-col justify-between group">
-                <div className="aspect-[3/4] rounded-2xl overflow-hidden bg-neutral-900 border border-[#CFE6D4] relative">
+              <div className="bg-white rounded-2xl border border-[#CFE6D4] hover:border-[#2E8B32] p-3.5 shadow-subtle hover:shadow-elevated transition-all flex flex-col justify-between group">
+                <div className="aspect-[4/3] rounded-xl overflow-hidden bg-[#0A1A0E] border border-[#CFE6D4]/50 flex items-center justify-center">
                   <img
                     src="/rover-terminal-closeup.png"
                     alt="Feather Vision Onboard Edge Terminal and Controls"
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-102"
+                    className="w-full h-full object-contain object-center"
                   />
-                  <div className="absolute top-3 left-3 bg-black/75 backdrop-blur-md px-3 py-1 rounded-full text-[10px] font-mono text-[#8BC34A] font-semibold border border-white/20">
-                    EDGE TERMINAL & CONTROLS
-                  </div>
                 </div>
 
-                <div className="pt-4 px-2 space-y-1">
-                  <h3 className="font-serif text-lg text-[#103D20]">Field Terminal & Status Display</h3>
+                <div className="pt-3 px-1 space-y-1">
+                  <h3 className="font-serif text-lg text-[#103D20]">Field Terminal & Controls</h3>
                   <p className="font-sans text-xs text-[#556B5A]">
                     Integrated diagnostic screen showing live aisle coordinates, telemetry, and manual safety buttons.
                   </p>
@@ -95,20 +89,17 @@ export const ConfigurationsPage: React.FC<ConfigurationsPageProps> = ({
 
             {/* Card 3: Presentation & Full Deployment Unit */}
             <ScrollReveal direction="up" delay={200}>
-              <div className="bg-white rounded-3xl border-2 border-[#CFE6D4] hover:border-[#2E8B32] p-4 shadow-subtle hover:shadow-elevated transition-all flex flex-col justify-between group">
-                <div className="aspect-[3/4] rounded-2xl overflow-hidden bg-neutral-900 border border-[#CFE6D4] relative">
+              <div className="bg-white rounded-2xl border border-[#CFE6D4] hover:border-[#2E8B32] p-3.5 shadow-subtle hover:shadow-elevated transition-all flex flex-col justify-between group">
+                <div className="aspect-[4/3] rounded-xl overflow-hidden bg-[#0A1A0E] border border-[#CFE6D4]/50 flex items-center justify-center">
                   <img
                     src="/feather-vision-rover-presentation.jpg"
                     alt="Feather Vision Rover Deployment Unit"
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-102"
+                    className="w-full h-full object-contain object-center"
                   />
-                  <div className="absolute top-3 left-3 bg-black/75 backdrop-blur-md px-3 py-1 rounded-full text-[10px] font-mono text-white font-semibold border border-white/20">
-                    DEPLOYMENT UNIT & SYSTEM
-                  </div>
                 </div>
 
-                <div className="pt-4 px-2 space-y-1">
-                  <h3 className="font-serif text-lg text-[#103D20]">Complete On-Farm System</h3>
+                <div className="pt-3 px-1 space-y-1">
+                  <h3 className="font-serif text-lg text-[#103D20]">Integrated Deployment Unit</h3>
                   <p className="font-sans text-xs text-[#556B5A]">
                     Rover chassis with companion gateway terminal for local offline processing and farmer synchronization.
                   </p>

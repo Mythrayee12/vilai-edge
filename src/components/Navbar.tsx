@@ -33,6 +33,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onDiscussFarm }) => {
     { label: 'Configurations', path: '/configurations' },
     { label: 'Services', path: '/services' },
     { label: 'About', path: '/about' },
+    { label: 'FAQ', path: '/faq' },
     { label: 'Contact', path: '/contact' },
   ];
 
