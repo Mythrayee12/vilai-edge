@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Send, CheckCircle2, AlertCircle, Shield } from 'lucide-react';
+import { CustomDropdown } from './CustomDropdown';
 
 interface ContactFormProps {
   initialConfig?: {
@@ -100,7 +101,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ initialConfig, onOpenP
   };
 
   return (
-    <section id="contact" className="py-24 lg:py-32 bg-agrid-warm/30 border-t border-agrid-border/80 relative">
+    <section id="contact" className="py-24 lg:py-32 bg-white border-t-2 border-[#CFE6D4] relative">
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
         
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
@@ -145,7 +146,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ initialConfig, onOpenP
           </div>
 
           {/* Right Column: Clean Form */}
-          <div className="lg:col-span-7 bg-white rounded-2xl border border-agrid-border p-8 sm:p-10 shadow-subtle">
+          <div className="lg:col-span-7 bg-[#F8FAF7] rounded-3xl border-2 border-[#CFE6D4] p-8 sm:p-10 shadow-elevated">
             
             {submissionSuccess ? (
               <div className="py-12 text-center space-y-4">
@@ -261,19 +262,17 @@ export const ContactForm: React.FC<ContactFormProps> = ({ initialConfig, onOpenP
                     {errors.location && <p className="text-[10px] text-red-600 mt-1">{errors.location}</p>}
                   </div>
 
-                  <div>
-                    <label className="block uppercase tracking-wider text-agrid-text font-semibold mb-1.5">
-                      Configuration Preference
-                    </label>
-                    <select
+                  <div className="sm:col-span-2">
+                    <CustomDropdown
+                      label="Configuration Preference"
                       value={formData.productInterest}
-                      onChange={(e) => setFormData({ ...formData, productInterest: e.target.value })}
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-agrid-border bg-white text-agrid-text focus:outline-none focus:border-agrid-leaf"
-                    >
-                      <option value="Feather Vision Basic (₹50,000)">Feather Vision Basic (₹50,000)</option>
-                      <option value="Feather Vision Advanced (₹80,000)">Feather Vision Advanced (₹80,000)</option>
-                      <option value="Multi-Rover Commercial Fleet">Multi-Rover Commercial Fleet</option>
-                    </select>
+                      onChange={(val) => setFormData({ ...formData, productInterest: val })}
+                      options={[
+                        { value: 'Feather Vision Basic (₹50,000)', label: 'Feather Vision Basic (₹50,000)', sublabel: 'Single shed baseline autonomous patrol', badge: 'Basic' },
+                        { value: 'Feather Vision Advanced (₹80,000)', label: 'Feather Vision Advanced (₹80,000)', sublabel: 'Multi-tier camera mast & fleet sync', badge: 'Advanced' },
+                        { value: 'Multi-Rover Commercial Fleet', label: 'Multi-Rover Commercial Fleet', sublabel: 'Multi-shed customized fleet configuration', badge: 'Enterprise' },
+                      ]}
+                    />
                   </div>
                 </div>
 

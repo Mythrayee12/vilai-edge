@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { ArrowRight, AlertCircle } from 'lucide-react';
+import { CustomDropdown } from './CustomDropdown';
 
 interface FarmConfiguratorProps {
   onDiscussRequirements: (configSummary: {
@@ -28,7 +29,7 @@ export const FarmConfigurator: React.FC<FarmConfiguratorProps> = ({ onDiscussReq
   };
 
   return (
-    <section id="customise" className="py-24 lg:py-32 bg-white border-t border-agrid-border/80 relative">
+    <section id="customise" className="py-24 lg:py-32 bg-white border-t-2 border-[#CFE6D4] relative">
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
         
         {/* Section Header */}
@@ -64,87 +65,69 @@ export const FarmConfigurator: React.FC<FarmConfiguratorProps> = ({ onDiscussReq
         </div>
 
         {/* Configuration Form Shell */}
-        <form onSubmit={handleSubmit} className="bg-agrid-warm/30 rounded-2xl border border-agrid-border p-8 sm:p-12 space-y-8">
+        <form onSubmit={handleSubmit} className="bg-white rounded-3xl border-2 border-[#CFE6D4] p-8 sm:p-12 space-y-8 shadow-subtle">
           
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             
-            <div>
-              <label className="block text-xs font-sans uppercase tracking-wider text-agrid-text font-semibold mb-2">
-                Total Flock Population
-              </label>
-              <select
-                value={birdCount}
-                onChange={(e) => setBirdCount(e.target.value)}
-                className="w-full px-4 py-3 rounded-xl border border-agrid-border bg-white text-xs font-sans text-agrid-text focus:outline-none focus:border-agrid-leaf"
-              >
-                <option value="Under 10,000 birds">Under 10,000 birds</option>
-                <option value="10,000 – 25,000 birds">10,000 – 25,000 birds</option>
-                <option value="25,000 – 50,000 birds">25,000 – 50,000 birds (Typical Commercial)</option>
-                <option value="50,000 – 100,000 birds">50,000 – 100,000 birds (Large Layer Complex)</option>
-                <option value="100,000+ birds">100,000+ birds (Commercial Enterprise)</option>
-              </select>
-            </div>
+            <CustomDropdown
+              label="Total Flock Population"
+              value={birdCount}
+              onChange={setBirdCount}
+              options={[
+                { value: 'Under 10,000 birds', label: 'Under 10,000 birds', sublabel: 'Small flock unit' },
+                { value: '10,000 – 25,000 birds', label: '10,000 – 25,000 birds', sublabel: 'Mid-sized shed' },
+                { value: '25,000 – 50,000 birds', label: '25,000 – 50,000 birds', sublabel: 'Typical commercial layer house', badge: 'Popular' },
+                { value: '50,000 – 100,000 birds', label: '50,000 – 100,000 birds', sublabel: 'Large layer complex' },
+                { value: '100,000+ birds', label: '100,000+ birds', sublabel: 'Commercial enterprise cluster' },
+              ]}
+            />
 
-            <div>
-              <label className="block text-xs font-sans uppercase tracking-wider text-agrid-text font-semibold mb-2">
-                Number of Poultry Sheds
-              </label>
-              <select
-                value={shedCount}
-                onChange={(e) => setShedCount(e.target.value)}
-                className="w-full px-4 py-3 rounded-xl border border-agrid-border bg-white text-xs font-sans text-agrid-text focus:outline-none focus:border-agrid-leaf"
-              >
-                <option value="1 shed">1 Shed (Pilot deployment)</option>
-                <option value="2 – 4 sheds">2 – 4 Sheds</option>
-                <option value="5 – 8 sheds">5 – 8 Sheds</option>
-                <option value="9+ sheds">9+ Sheds</option>
-              </select>
-            </div>
+            <CustomDropdown
+              label="Number of Poultry Sheds"
+              value={shedCount}
+              onChange={setShedCount}
+              options={[
+                { value: '1 shed', label: '1 Shed', sublabel: 'Pilot deployment trial' },
+                { value: '2 – 4 sheds', label: '2 – 4 Sheds', sublabel: 'Standard multi-shed house', badge: 'Standard' },
+                { value: '5 – 8 sheds', label: '5 – 8 Sheds', sublabel: 'Commercial cluster' },
+                { value: '9+ sheds', label: '9+ Sheds', sublabel: 'Enterprise farm complex' },
+              ]}
+            />
 
-            <div>
-              <label className="block text-xs font-sans uppercase tracking-wider text-agrid-text font-semibold mb-2">
-                Cage Rows & Battery Tiers
-              </label>
-              <select
-                value={cageTiers}
-                onChange={(e) => setCageTiers(e.target.value)}
-                className="w-full px-4 py-3 rounded-xl border border-agrid-border bg-white text-xs font-sans text-agrid-text focus:outline-none focus:border-agrid-leaf"
-              >
-                <option value="2-Tier Traditional Cage">2-Tier Traditional Cage</option>
-                <option value="3-Tier Battery">3-Tier Battery (Standard Commercial)</option>
-                <option value="4-Tier Modern Battery">4-Tier Modern Battery</option>
-              </select>
-            </div>
+            <CustomDropdown
+              label="Cage Rows & Battery Tiers"
+              value={cageTiers}
+              onChange={setCageTiers}
+              options={[
+                { value: '2-Tier Traditional Cage', label: '2-Tier Traditional Cage', sublabel: 'Lower profile rows' },
+                { value: '3-Tier Battery', label: '3-Tier Battery', sublabel: 'Standard Indian commercial battery', badge: 'Most Common' },
+                { value: '4-Tier Modern Battery', label: '4-Tier Modern Battery', sublabel: 'High-density vertical battery' },
+              ]}
+            />
 
-            <div>
-              <label className="block text-xs font-sans uppercase tracking-wider text-agrid-text font-semibold mb-2">
-                Aisle Dimensions (Length & Width)
-              </label>
-              <select
-                value={aisleLength}
-                onChange={(e) => setAisleLength(e.target.value)}
-                className="w-full px-4 py-3 rounded-xl border border-agrid-border bg-white text-xs font-sans text-agrid-text focus:outline-none focus:border-agrid-leaf"
-              >
-                <option value="Under 60 metres (Aisle width >0.8m)">Under 60 metres (Aisle width &gt;0.8m)</option>
-                <option value="60 – 100 metres (Aisle width 0.7m – 1.0m)">60 – 100 metres (Aisle width 0.7m – 1.0m)</option>
-                <option value="80 – 120 metres">80 – 120 metres (High density)</option>
-                <option value="Over 120 metres">Over 120 metres (Extended aisle)</option>
-              </select>
-            </div>
+            <CustomDropdown
+              label="Aisle Dimensions (Length & Width)"
+              value={aisleLength}
+              onChange={setAisleLength}
+              options={[
+                { value: 'Under 60 metres (Aisle width >0.8m)', label: 'Under 60 metres', sublabel: 'Aisle width > 0.8m' },
+                { value: '60 – 100 metres (Aisle width 0.7m – 1.0m)', label: '60 – 100 metres', sublabel: 'Aisle width 0.7m – 1.0m' },
+                { value: '80 – 120 metres', label: '80 – 120 metres', sublabel: 'High-density commercial standard', badge: 'Recommended' },
+                { value: 'Over 120 metres', label: 'Over 120 metres', sublabel: 'Extended aisle distance' },
+              ]}
+            />
 
-            <div>
-              <label className="block text-xs font-sans uppercase tracking-wider text-agrid-text font-semibold mb-2">
-                Configuration Tier Preference
-              </label>
-              <select
+            <div className="md:col-span-2">
+              <CustomDropdown
+                label="Configuration Tier Preference"
                 value={preferredVersion}
-                onChange={(e) => setPreferredVersion(e.target.value)}
-                className="w-full px-4 py-3 rounded-xl border border-agrid-border bg-white text-xs font-sans text-agrid-text focus:outline-none focus:border-agrid-leaf"
-              >
-                <option value="Feather Vision Basic (₹50,000)">Feather Vision Basic (₹50,000)</option>
-                <option value="Feather Vision Advanced (₹80,000)">Feather Vision Advanced (₹80,000)</option>
-                <option value="Multi-Rover Commercial Fleet">Multi-Rover Commercial Fleet</option>
-              </select>
+                onChange={setPreferredVersion}
+                options={[
+                  { value: 'Feather Vision Basic (₹50,000)', label: 'Feather Vision Basic (₹50,000)', sublabel: 'Single shed baseline autonomous patrol & core sensors' },
+                  { value: 'Feather Vision Advanced (₹80,000)', label: 'Feather Vision Advanced (₹80,000)', sublabel: 'Multi-tier camera mast (Tiers 1–4), heat-stress anomaly models & fleet sync', badge: 'Commercial Choice' },
+                  { value: 'Multi-Rover Commercial Fleet', label: 'Multi-Rover Commercial Fleet', sublabel: 'Custom fleet deployment across multiple layer complexes' },
+                ]}
+              />
             </div>
 
           </div>

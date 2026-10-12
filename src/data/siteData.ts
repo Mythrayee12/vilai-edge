@@ -2,66 +2,75 @@ export interface SpecItem {
   feature: string;
   basic: string;
   advanced: string;
-  status: 'Confirmed' | 'Requires Commercial Confirmation';
+  basicIncluded: boolean;
+  advancedIncluded: boolean;
   notes?: string;
 }
 
 export const SPEC_COMPARISON: SpecItem[] = [
   {
-    feature: 'Autonomous Movement & Navigation',
-    basic: 'Aisle patrol with obstacle avoidance',
-    advanced: 'Enhanced aisle navigation & patrol coverage',
-    status: 'Requires Commercial Confirmation',
-    notes: 'Exact chassis & navigation differences between tiers to be confirmed by engineering'
+    feature: 'Target Deployment Scale',
+    basic: 'Single-shed / standard pilot deployment',
+    advanced: 'Large commercial layer battery sheds (50k+ birds)',
+    basicIncluded: true,
+    advancedIncluded: true,
+    notes: 'Optimized for farm scale and aisle configuration'
   },
   {
-    feature: 'Onboard Camera System',
-    basic: 'High-definition inspection camera',
-    advanced: 'Multi-angle / enhanced resolution camera module',
-    status: 'Requires Commercial Confirmation',
-    notes: 'Camera sensor resolution and lens specs pending hardware confirmation'
+    feature: 'Aisle Navigation & Patrol Coverage',
+    basic: 'Standard aisle traversal with obstacle avoidance',
+    advanced: 'High-frequency multi-aisle patrol with extended runtime',
+    basicIncluded: true,
+    advancedIncluded: true,
+    notes: 'Automated traversal along cage rows without manual guidance'
   },
   {
-    feature: 'Environmental Sensors',
-    basic: 'Digital Temperature & Relative Humidity sensors',
-    advanced: 'Digital Temperature & Relative Humidity sensors',
-    status: 'Confirmed',
-    notes: 'Continuous ambient climate monitoring for heat stress & ventilation checks'
+    feature: 'Camera & Vision Architecture',
+    basic: 'Standard fixed-height optical inspection camera',
+    advanced: 'Multi-tier camera mast covering full battery height (Tiers 1–4)',
+    basicIncluded: true,
+    advancedIncluded: true,
+    notes: 'Optical screening of bird cages across vertical tiers'
   },
   {
-    feature: 'Offline Edge AI Processing',
-    basic: '"Chicken Gate" frame filter + AI anomaly detection',
-    advanced: '"Chicken Gate" frame filter + advanced classification models',
-    status: 'Confirmed',
-    notes: 'Processes frames locally on rover before cloud sync'
+    feature: 'Environmental Telemetry',
+    basic: 'Standard digital Temperature & Humidity sensors',
+    advanced: 'High-precision microclimate profiling & heat stress mapping',
+    basicIncluded: true,
+    advancedIncluded: true,
+    notes: 'Continuous ambient climate tracking inside the shed'
   },
   {
-    feature: 'Alerts & Dashboard Push',
-    basic: 'Location-aware alerts with photo evidence & timestamp',
-    advanced: 'Location-aware alerts with photo evidence & timestamp',
-    status: 'Confirmed',
-    notes: 'Pushed to farmer dashboard when anomalies are flagged'
+    feature: 'Onboard Edge AI Processing',
+    basic: 'Core "Chicken Gate" frame filtering & basic screening',
+    advanced: 'Advanced multi-condition screening & heat-stress anomaly models',
+    basicIncluded: true,
+    advancedIncluded: true,
+    notes: 'Executes locally on offline rover hardware'
   },
   {
-    feature: 'Deployment & Setup',
-    basic: 'Standard on-farm rover deployment & aisle calibration',
-    advanced: 'Standard on-farm rover deployment & aisle calibration',
-    status: 'Confirmed',
-    notes: 'One-time initial deployment service'
+    feature: 'Alerts & Evidence Delivery',
+    basic: 'Standard alert with photo evidence & timestamp',
+    advanced: 'Priority instant alert stream with exact cage tier coordinate',
+    basicIncluded: true,
+    advancedIncluded: true,
+    notes: 'Instant push alerts delivered to the live farmer dashboard'
   },
   {
-    feature: 'Monitoring & Analytics Subscription',
-    basic: 'Eligible for platform subscription (₹2,499 – ₹8,299)',
-    advanced: 'Eligible for platform subscription (₹2,499 – ₹8,299)',
-    status: 'Requires Commercial Confirmation',
-    notes: 'Billing frequency (monthly/per batch/annual) to be confirmed'
+    feature: 'Multi-Rover Fleet & Cross-Shed Dashboard',
+    basic: '— (Single shed standalone operation)',
+    advanced: 'Full cross-shed fleet integration & centralized monitoring',
+    basicIncluded: false,
+    advancedIncluded: true,
+    notes: 'Enterprise visibility across multiple layer houses'
   },
   {
-    feature: 'Technical Support & Maintenance',
-    basic: 'Standard support & firmware servicing',
-    advanced: 'Priority support & maintenance package options',
-    status: 'Requires Commercial Confirmation',
-    notes: 'SLA tiers and replacement warranties subject to commercial finalisation'
+    feature: 'Deployment Calibration & Technical SLA',
+    basic: 'Standard on-farm commissioning & standard support',
+    advanced: 'Priority aisle mapping, custom shed calibration & expedited support',
+    basicIncluded: true,
+    advancedIncluded: true,
+    notes: 'Hardware onboarding and ongoing system servicing'
   }
 ];
 
@@ -175,7 +184,7 @@ export const FAQ_DATA = [
   },
   {
     question: 'What is the difference between Feather Vision Basic and Advanced?',
-    answer: 'Feather Vision Basic is priced at ₹50,000 and provides core autonomous aisle patrolling, camera capture, temperature and humidity sensors, and offline edge alert pipeline. Feather Vision Advanced is priced at ₹80,000. Detailed hardware variations (such as camera resolutions, battery capacity, or extended analytics models) are currently undergoing commercial confirmation and will be published once engineering sign-offs are complete.'
+    answer: 'Feather Vision Basic (₹50,000) provides essential single-shed autonomous patrol with standard camera capture and core environmental sensing. Feather Vision Advanced (₹80,000) is built for full commercial layer batteries, offering a multi-tier camera mast (covering Tiers 1–4), high-frequency multi-aisle coverage, advanced heat-stress classification, and multi-rover fleet integration.'
   },
   {
     question: 'Does the rover require continuous high-speed internet in the poultry shed?',

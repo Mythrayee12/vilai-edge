@@ -3,7 +3,7 @@ import { AlertTriangle, Clock, EyeOff, ShieldAlert } from 'lucide-react';
 
 export const ProblemsSolved: React.FC = () => {
   return (
-    <section className="py-24 lg:py-32 bg-agrid-warm/50 border-t-2 border-agrid-border relative">
+    <section className="py-24 lg:py-32 bg-[#F4F8F4] border-t-2 border-[#CFE6D4] relative">
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
         
         {/* Section Header */}

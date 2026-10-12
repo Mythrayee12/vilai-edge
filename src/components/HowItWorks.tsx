@@ -6,7 +6,7 @@ export const HowItWorks: React.FC = () => {
   const stepIcons = [Navigation, Camera, Filter, Cpu, BellRing];
 
   return (
-    <section id="how-it-works" className="py-24 lg:py-32 bg-white border-t-2 border-[#CFE6D4] relative">
+    <section id="how-it-works" className="py-24 lg:py-32 bg-[#F6FAF5] border-t-2 border-[#CFE6D4] relative">
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
         
         {/* Section Header */}
@@ -37,7 +37,7 @@ export const HowItWorks: React.FC = () => {
             return (
               <div
                 key={step.step}
-                className="bg-[#F8FAF7] rounded-2xl border-2 border-[#CFE6D4] hover:border-[#2E8B32] p-6 shadow-subtle hover:shadow-elevated transition-all flex flex-col justify-between space-y-6 group"
+                className="bg-white rounded-2xl border-2 border-[#CFE6D4] hover:border-[#2E8B32] p-6 shadow-subtle hover:shadow-elevated transition-all flex flex-col justify-between space-y-6 group"
               >
                 <div>
                   <div className="flex items-center justify-between pb-4 border-b border-[#CFE6D4]">

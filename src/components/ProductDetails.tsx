@@ -32,7 +32,7 @@ export const ProductDetails: React.FC = () => {
   ];
 
   return (
-    <section id="feather-vision" className="py-24 lg:py-32 bg-[#F6FAF5] border-t-2 border-[#CFE6D4] relative">
+    <section id="feather-vision" className="py-24 lg:py-32 bg-white border-t-2 border-[#CFE6D4] relative">
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
         
         {/* Section Header */}
