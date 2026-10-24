@@ -49,7 +49,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({ type, onClose }) => {
                 <strong>3. Confidentiality of Flock Metrics:</strong> Individual bird population counts, shed mortality rates, and operational layouts are treated as proprietary trade secrets of the respective poultry enterprise.
               </p>
               <p>
-                <strong>4. Data Security:</strong> Information collected through this web portal is transmitted using standard transport layer encryption and stored securely.
+                <strong>4. Data Security:</strong> Information collected through this web portal is transmitted using standard transport layer encryption and stored securely. For any privacy requests or data inquiries, contact us at <a href="mailto:vilaiedge@gmail.com" className="text-brand-forest underline font-mono">vilaiedge@gmail.com</a>.
               </p>
             </>
           ) : (

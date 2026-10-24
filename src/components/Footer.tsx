@@ -56,6 +56,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPrivacy, onOpenTerms }) =>
               <li><Link to="/" className="hover:text-white transition-colors">Home Overview</Link></li>
               <li><Link to="/technology" className="hover:text-white transition-colors">Technology & Edge AI</Link></li>
               <li><Link to="/configurations" className="hover:text-white transition-colors">Configurations & Pricing</Link></li>
+              <li><Link to="/farm-layout" className="hover:text-white transition-colors">Discuss Your Farm Layout</Link></li>
               <li><Link to="/services" className="hover:text-white transition-colors">Commercial Services</Link></li>
               <li><Link to="/about" className="hover:text-white transition-colors">About Vilai Edge</Link></li>
               <li><Link to="/faq" className="hover:text-white transition-colors">FAQ & Support</Link></li>
@@ -71,8 +72,16 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPrivacy, onOpenTerms }) =>
             <p className="text-white/70 leading-relaxed">
               Targeting commercial layer belts and high-density poultry operations across South India and pan-India poultry integrators.
             </p>
-            <div className="pt-2 text-[11px] text-agrid-sage">
-              Vilai Edge Technical Division • Coimbatore & Namakkal Poultry Belts
+            <div className="pt-2 text-[11px] text-agrid-sage space-y-1">
+              <div>Vilai Edge Technical Division • Coimbatore & Namakkal Poultry Belts</div>
+              <div>
+                <a
+                  href="mailto:vilaiedge@gmail.com"
+                  className="text-white hover:text-agrid-sage transition-colors underline underline-offset-2 font-mono"
+                >
+                  vilaiedge@gmail.com
+                </a>
+              </div>
             </div>
           </div>
 

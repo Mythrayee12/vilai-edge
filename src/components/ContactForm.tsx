@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Send, CheckCircle2, AlertCircle, Shield } from 'lucide-react';
+import { Send, CheckCircle2, AlertCircle } from 'lucide-react';
 import { CustomDropdown } from './CustomDropdown';
 
 interface ContactFormProps {
@@ -101,24 +101,14 @@ export const ContactForm: React.FC<ContactFormProps> = ({ initialConfig, onOpenP
   };
 
   return (
-    <section id="contact" className="py-24 lg:py-32 bg-white border-t-2 border-[#CFE6D4] relative">
+    <section id="contact" className="py-12 lg:py-16 bg-white relative">
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
         
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           
           {/* Left Column: Direct Outreach Context */}
-          <div className="lg:col-span-5 space-y-6">
-            <div className="flex items-center gap-3">
-              <span className="text-[11px] font-sans uppercase tracking-widest text-agrid-leaf font-semibold">
-                08 / Direct Contact
-              </span>
-              <span className="h-px w-12 bg-agrid-border"></span>
-              <span className="text-[11px] font-sans text-agrid-secondary">
-                Commercial Inquiry
-              </span>
-            </div>
-
-            <h2 className="font-serif text-4xl sm:text-5xl font-normal text-agrid-forest leading-[1.12]">
+          <div className="lg:col-span-5 space-y-5">
+            <h2 className="font-serif text-3xl sm:text-4xl font-normal text-agrid-forest leading-tight">
               Connect with Team Vilai Edge.
             </h2>
 
@@ -135,18 +125,20 @@ export const ContactForm: React.FC<ContactFormProps> = ({ initialConfig, onOpenP
                 <strong className="text-agrid-text block font-medium">Response Schedule</strong>
                 <span>Direct review by deployment engineers within 1–2 business days.</span>
               </div>
-            </div>
-
-            <div className="p-4 rounded-xl border border-agrid-border bg-white text-xs font-sans text-agrid-secondary flex items-start gap-2.5">
-              <Shield className="w-4 h-4 text-agrid-leaf shrink-0 mt-0.5" />
-              <span>
-                Your farm layout data and bird population figures remain strictly confidential.
-              </span>
+              <div>
+                <strong className="text-agrid-text block font-medium">Official Email</strong>
+                <a
+                  href="mailto:vilaiedge@gmail.com"
+                  className="text-[#2E8B32] hover:underline font-mono text-xs font-semibold inline-block pt-0.5"
+                >
+                  vilaiedge@gmail.com
+                </a>
+              </div>
             </div>
           </div>
 
           {/* Right Column: Clean Form */}
-          <div className="lg:col-span-7 bg-[#F8FAF7] rounded-3xl border-2 border-[#CFE6D4] p-8 sm:p-10 shadow-elevated">
+          <div className="lg:col-span-7 bg-[#F8FAF7] rounded-2xl border border-[#CFE6D4] p-6 sm:p-8 shadow-elevated">
             
             {submissionSuccess ? (
               <div className="py-12 text-center space-y-4">
