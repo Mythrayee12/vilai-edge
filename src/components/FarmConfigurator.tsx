@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowRight, AlertCircle } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { CustomDropdown } from './CustomDropdown';
 
 interface FarmConfiguratorProps {
@@ -29,45 +29,23 @@ export const FarmConfigurator: React.FC<FarmConfiguratorProps> = ({ onDiscussReq
   };
 
   return (
-    <section id="customise" className="py-24 lg:py-32 bg-white border-t-2 border-[#CFE6D4] relative">
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+    <section id="customise" className="py-12 lg:py-16 bg-white relative">
+      <div className="max-w-5xl mx-auto px-6 sm:px-8 lg:px-12">
         
-        {/* Section Header */}
-        <div className="flex items-center gap-3 mb-6">
-          <span className="text-[11px] font-sans uppercase tracking-widest text-agrid-leaf font-semibold">
-            07 / Farm Integration
-          </span>
-          <span className="h-px w-12 bg-agrid-border"></span>
-          <span className="text-[11px] font-sans text-agrid-secondary">
-            Configure Feather Vision for Your Farm
-          </span>
-        </div>
-
         {/* Editorial Headline */}
-        <div className="max-w-3xl mb-12 space-y-4">
-          <h2 className="font-serif text-4xl sm:text-5xl font-normal text-agrid-forest leading-[1.14]">
+        <div className="max-w-3xl mb-8 space-y-2.5">
+          <h1 className="font-serif text-3xl sm:text-4xl font-normal text-agrid-forest leading-tight">
             Discuss your farm layout & requirements.
-          </h2>
-          <p className="font-sans text-base sm:text-lg text-agrid-secondary leading-relaxed">
+          </h1>
+          <p className="font-sans text-sm sm:text-base text-agrid-secondary leading-relaxed">
             Every poultry facility operates with specific aisle clearances, bird capacities, and battery heights. Share your dimensions to explore deployment feasibility with our team.
           </p>
         </div>
 
-        {/* Notice on Engineering Assessment (Avoiding automated calculations) */}
-        <div className="mb-12 p-5 rounded-2xl border border-agrid-border bg-agrid-warm/80 flex items-start gap-3.5 text-xs font-sans text-agrid-secondary">
-          <AlertCircle className="w-5 h-5 text-agrid-forest shrink-0 mt-0.5" />
-          <div className="leading-relaxed">
-            <strong className="text-agrid-text font-medium block">
-              Consultation & Specification Notice
-            </strong>
-            This configuration explorer helps structure your inquiry. <em>It does not calculate rover quantities or provide automatic commercial compatibility assessments</em> without approved engineering specifications.
-          </div>
-        </div>
-
         {/* Configuration Form Shell */}
-        <form onSubmit={handleSubmit} className="bg-white rounded-3xl border-2 border-[#CFE6D4] p-8 sm:p-12 space-y-8 shadow-subtle">
+        <form onSubmit={handleSubmit} className="bg-white rounded-2xl border border-[#CFE6D4] p-6 sm:p-8 space-y-6 shadow-subtle">
           
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             
             <CustomDropdown
               label="Total Flock Population"

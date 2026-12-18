@@ -97,7 +97,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onDiscussFarm }) => {
                   navigate('/contact');
                 }
               }}
-              className="btn-primary-green px-5 py-2.5 rounded-full text-xs font-sans font-bold flex items-center gap-1.5 shadow-subtle cursor-pointer"
+              className="px-4 py-2 rounded-xl bg-[#103D20] hover:bg-[#1E5631] text-white text-xs font-sans font-semibold flex items-center gap-1.5 transition-all shadow-sm cursor-pointer"
             >
               <span>Discuss Your Farm</span>
               <ArrowUpRight className="w-3.5 h-3.5 text-[#8BC34A]" />
@@ -143,7 +143,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onDiscussFarm }) => {
             <button
               onClick={() => {
                 setMobileMenuOpen(false);
-                navigate('/contact');
+                navigate('/farm-layout');
               }}
               className="btn-primary-green w-full py-3 rounded-full text-xs font-sans font-bold flex items-center justify-center gap-2"
             >

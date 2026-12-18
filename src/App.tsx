@@ -6,6 +6,7 @@ import { LegalModal } from './components/LegalModal';
 import { HomePage } from './pages/HomePage';
 import { TechnologyPage } from './pages/TechnologyPage';
 import { ConfigurationsPage } from './pages/ConfigurationsPage';
+import { FarmLayoutPage } from './pages/FarmLayoutPage';
 import { ServicesPage } from './pages/ServicesPage';
 import { AboutPage } from './pages/AboutPage';
 import { FaqPage } from './pages/FaqPage';
@@ -23,17 +24,14 @@ const AppContent: React.FC = () => {
   const navigate = useNavigate();
 
   const handleDiscussFarm = (tier?: string) => {
-    if (tier) {
+    if (tier && tier !== 'Farm Consultation') {
       setFormConfigPrefill((prev) => ({
         ...prev,
         version: tier,
       }));
-    }
-    const contactElem = document.getElementById('contact');
-    if (contactElem) {
-      contactElem.scrollIntoView({ behavior: 'smooth' });
-    } else {
       navigate('/contact');
+    } else {
+      navigate('/farm-layout');
     }
   };
 
@@ -44,28 +42,18 @@ const AppContent: React.FC = () => {
     version: string;
   }) => {
     setFormConfigPrefill(configSummary);
-    const contactElem = document.getElementById('contact');
-    if (contactElem) {
-      contactElem.scrollIntoView({ behavior: 'smooth' });
-    } else {
-      navigate('/contact');
-    }
+    navigate('/contact');
   };
 
   const handleExploreClick = () => {
-    const featElem = document.getElementById('feather-vision');
-    if (featElem) {
-      featElem.scrollIntoView({ behavior: 'smooth' });
-    } else {
-      navigate('/technology');
-    }
+    navigate('/technology');
   };
 
   return (
     <div className="min-h-screen bg-white text-agrid-text flex flex-col font-sans selection:bg-agrid-sage selection:text-agrid-forest">
       {/* Navigation */}
       <Navbar
-        onDiscussFarm={() => handleDiscussFarm('Farm Consultation')}
+        onDiscussFarm={() => navigate('/farm-layout')}
         onExploreClick={handleExploreClick}
       />
 
@@ -82,13 +70,20 @@ const AppContent: React.FC = () => {
           />
           <Route
             path="/technology"
-            element={<TechnologyPage onDiscussFarm={() => handleDiscussFarm('Technology Review')} />}
+            element={<TechnologyPage onDiscussFarm={() => navigate('/farm-layout')} />}
           />
           <Route
             path="/configurations"
             element={
               <ConfigurationsPage
                 onDiscussFarm={handleDiscussFarm}
+              />
+            }
+          />
+          <Route
+            path="/farm-layout"
+            element={
+              <FarmLayoutPage
                 onDiscussFarmRequirements={handleDiscussFarmRequirements}
               />
             }

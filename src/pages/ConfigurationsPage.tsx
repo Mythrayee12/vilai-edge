@@ -1,41 +1,23 @@
 import React from 'react';
 import { ScrollReveal } from '../components/ScrollReveal';
 import { PricingSection } from '../components/PricingSection';
-import { FarmConfigurator } from '../components/FarmConfigurator';
 
 interface ConfigurationsPageProps {
   onDiscussFarm: (tier?: string) => void;
-  onDiscussFarmRequirements: (configSummary: {
-    birdCount: string;
-    shedCount: string;
-    cageTiers: string;
-    version: string;
-  }) => void;
 }
 
 export const ConfigurationsPage: React.FC<ConfigurationsPageProps> = ({
   onDiscussFarm,
-  onDiscussFarmRequirements,
 }) => {
   return (
     <div className="pt-24 bg-white">
-      {/* 1. Dedicated Hardware Gallery Section (Standalone, outside the pricing boxes) */}
-      <section className="py-16 bg-[#F4F8F4] border-b-2 border-[#CFE6D4] relative">
+      {/* 1. Dedicated Hardware Gallery Section */}
+      <section className="py-12 bg-[#F4F8F4] border-b border-[#CFE6D4] relative">
         <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
           
           <ScrollReveal direction="up">
-            <div className="flex items-center gap-3 mb-4">
-              <span className="text-[11px] font-sans uppercase tracking-widest text-[#2E8B32] font-bold">
-                Hardware Architecture Gallery
-              </span>
-              <span className="h-px w-12 bg-[#2E8B32]/40"></span>
-              <span className="text-[11px] font-sans text-[#556B5A]">
-                Feather Vision Hardware Prototypes
-              </span>
-            </div>
-
-            <div className="max-w-3xl mb-12 space-y-3">
-              <h1 className="font-serif text-3xl sm:text-5xl text-[#103D20]">
+            <div className="max-w-3xl mb-10 space-y-2.5">
+              <h1 className="font-serif text-3xl sm:text-4xl text-[#103D20]">
                 Autonomous Rover Physical Architecture.
               </h1>
               <p className="font-sans text-sm sm:text-base text-[#556B5A]">
@@ -45,7 +27,7 @@ export const ConfigurationsPage: React.FC<ConfigurationsPageProps> = ({
           </ScrollReveal>
 
           {/* Standalone Hardware Cards Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             
             {/* Card 1: Full Profile Mast */}
             <ScrollReveal direction="up" delay={100}>
@@ -112,14 +94,9 @@ export const ConfigurationsPage: React.FC<ConfigurationsPageProps> = ({
         </div>
       </section>
 
-      {/* 2. Configurations Overview (Clean, without images crammed inside the cards) */}
+      {/* 2. Configurations Overview */}
       <ScrollReveal direction="up">
         <PricingSection onRequestQuote={onDiscussFarm} />
-      </ScrollReveal>
-
-      {/* 3. Interactive Farm Sizing Configurator */}
-      <ScrollReveal direction="up" delay={100}>
-        <FarmConfigurator onDiscussRequirements={onDiscussFarmRequirements} />
       </ScrollReveal>
     </div>
   );

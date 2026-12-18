@@ -1,18 +1,14 @@
 import React, { useState } from 'react';
-import { ChevronDown, HelpCircle } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 import { FAQ_DATA } from '../data/siteData';
 
 export const FaqSection: React.FC = () => {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section id="faq" className="py-8 bg-transparent relative">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6">
-        <p className="font-sans text-base sm:text-lg text-[#556B5A] leading-relaxed mb-8">
-          Essential facts on autonomous mechanics, offline edge AI, sensor telemetry, and commercial farm deployment.
-        </p>
-
-        {/* Structured Individual FAQ Cards / Background Boxes */}
+    <section id="faq" className="py-4 bg-transparent relative">
+      <div className="max-w-4xl mx-auto">
+        {/* Structured Individual FAQ Cards */}
         <div className="space-y-4">
           {FAQ_DATA.map((faq, index) => {
             const isOpen = openIndex === index;
@@ -67,21 +63,6 @@ export const FaqSection: React.FC = () => {
             );
           })}
         </div>
-
-        {/* Quick assistance banner underneath */}
-        <div className="mt-10 p-5 rounded-2xl border-2 border-[#CFE6D4] bg-white flex flex-col sm:flex-row items-center justify-between gap-4 shadow-subtle">
-          <div className="flex items-center gap-3 text-xs font-sans text-[#556B5A]">
-            <HelpCircle className="w-5 h-5 text-[#2E8B32] shrink-0" />
-            <span>Have a specific farm dimension or cage question not covered above?</span>
-          </div>
-          <a
-            href="#contact"
-            className="btn-primary-green px-5 py-2.5 rounded-full text-xs font-sans font-bold whitespace-nowrap shadow-sm"
-          >
-            Ask Our Engineering Team
-          </a>
-        </div>
-
       </div>
     </section>
   );
